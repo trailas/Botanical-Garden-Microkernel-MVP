@@ -1,0 +1,2296 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+.gitignore
+botanical_garden.db
+pom.xml
+README.md
+schema.sql
+src/main/java/model/BootstrapData.java
+src/main/java/model/DatabaseConnection.java
+src/main/java/model/Plant.java
+src/main/java/model/PlantImage.java
+src/main/java/model/PlantInstance.java
+src/main/java/model/PlantInstanceRepository.java
+src/main/java/model/PlantInstanceService.java
+src/main/java/model/PlantRepository.java
+src/main/java/model/PlantService.java
+src/main/java/model/PlantType.java
+src/main/java/model/PlantTypeRepository.java
+src/main/java/model/Zone.java
+src/main/java/model/ZoneRepository.java
+src/main/java/presenter/InstancePresenter.java
+src/main/java/presenter/InstanceViewContract.java
+src/main/java/presenter/PlantPresenter.java
+src/main/java/presenter/PlantViewContract.java
+src/main/java/view/InstanceManagementPane.java
+src/main/java/view/MainApp.java
+src/main/java/view/PlantManagementPane.java
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path=".gitignore">
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### IntelliJ IDEA ###
+.idea/modules.xml
+.idea/jarRepositories.xml
+.idea/compiler.xml
+.idea/libraries/
+*.iws
+*.iml
+*.ipr
+
+### Eclipse ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+### Mac OS ###
+.DS_Store
+</file>
+
+<file path="pom.xml">
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>org.example</groupId>
+    <artifactId>botanical-garden-mvp</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <name>Botanical Garden MVP</name>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <javafx.version>21.0.2</javafx.version>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-controls</artifactId>
+            <version>${javafx.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.xerial</groupId>
+            <artifactId>sqlite-jdbc</artifactId>
+            <version>3.46.0.0</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.11.0</version>
+                <configuration>
+                    <release>17</release>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.openjfx</groupId>
+                <artifactId>javafx-maven-plugin</artifactId>
+                <version>0.0.8</version>
+                <configuration>
+                    <mainClass>view.MainApp</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
+</file>
+
+<file path="README.md">
+# Botanical Garden Management System - JavaFX + MVP
+
+## Arhitectură
+Proiectul respectă modelul **MVP** și folosește exact trei pachete Java:
+- `model`
+- `view`
+- `presenter`
+
+## Funcționalități implementate
+- adăugare, actualizare, ștergere plante
+- listare plante sortate după tip și specie
+- filtrare plante după tip, specie și caracter carnivor
+- încărcare și afișare căi imagini pentru plante
+- adăugare, actualizare, ștergere exemplare
+- listare exemplare cu zonă și imagine
+- căutare exemplare după specie
+- persistență într-o bază de date relațională SQLite
+
+## Tehnologii
+- Java 17
+- JavaFX
+- SQLite JDBC
+- Maven
+
+## Rulare
+```bash
+mvn javafx:run
+```
+
+## Observații
+- La prima rulare se creează automat baza de date `botanical_garden.db`.
+- Se inserează și date demo minime pentru plant types, zones, plants și instances.
+- Câmpurile pentru imagini acceptă căi locale. Pentru mai multe imagini la plantă se folosesc valori separate prin virgulă.
+</file>
+
+<file path="schema.sql">
+PRAGMA foreign_keys = ON;
+
+CREATE TABLE plant_type (
+    type_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    type_name VARCHAR(100) NOT NULL UNIQUE
+);
+
+CREATE TABLE zone (
+    zone_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    zone_name VARCHAR(100) NOT NULL UNIQUE,
+    description TEXT
+);
+
+CREATE TABLE plant (
+    plant_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name VARCHAR(150) NOT NULL,
+    species VARCHAR(150) NOT NULL,
+    type_id INTEGER NOT NULL,
+    is_carnivorous BOOLEAN NOT NULL,
+    description TEXT,
+    UNIQUE(name, species),
+    FOREIGN KEY (type_id) REFERENCES plant_type(type_id)
+);
+
+CREATE TABLE plant_image (
+    image_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    plant_id INTEGER NOT NULL,
+    image_path VARCHAR(500) NOT NULL,
+    FOREIGN KEY (plant_id) REFERENCES plant(plant_id) ON DELETE CASCADE
+);
+
+CREATE TABLE plant_instance (
+    instance_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    plant_id INTEGER NOT NULL,
+    zone_id INTEGER NOT NULL,
+    age INTEGER NOT NULL,
+    height_cm FLOAT NOT NULL,
+    health_status VARCHAR(100) NOT NULL,
+    image_path VARCHAR(500),
+    FOREIGN KEY (plant_id) REFERENCES plant(plant_id) ON DELETE CASCADE,
+    FOREIGN KEY (zone_id) REFERENCES zone(zone_id)
+);
+</file>
+
+<file path="src/main/java/model/BootstrapData.java">
+package model;
+
+import java.util.List;
+
+public final class BootstrapData {
+    private BootstrapData() {
+    }
+
+    public static void seed() {
+        PlantTypeRepository plantTypeRepository = new PlantTypeRepository();
+        ZoneRepository zoneRepository = new ZoneRepository();
+        PlantRepository plantRepository = new PlantRepository();
+        PlantInstanceRepository plantInstanceRepository = new PlantInstanceRepository();
+
+        if (plantTypeRepository.findAll().isEmpty()) {
+            plantTypeRepository.save("Arbori");
+            plantTypeRepository.save("Flori");
+            plantTypeRepository.save("Suculente");
+            plantTypeRepository.save("Plante tropicale");
+        }
+
+        if (zoneRepository.findAll().isEmpty()) {
+            zoneRepository.save("Sera Tropicală", "Zonă cu temperatură și umiditate ridicate.");
+            zoneRepository.save("Grădina de Rocă", "Zonă pentru plante rezistente și alpine.");
+            zoneRepository.save("Colecția Carnivore", "Zonă specială pentru plante carnivore.");
+        }
+
+        if (plantRepository.findAll().isEmpty()) {
+            PlantType carnivoreType = plantTypeRepository.findByName("Plante tropicale");
+            PlantType succulentType = plantTypeRepository.findByName("Suculente");
+            Plant p1 = new Plant("Nepenthes", "Nepenthes rajah", true, "Plantă carnivoră cu urne mari.", carnivoreType);
+            p1.setImages(List.of(new PlantImage(0, "samples/nepenthes.jpg")));
+            p1 = plantRepository.save(p1);
+
+            Plant p2 = new Plant("Aloe Vera", "Aloe barbadensis miller", false, "Plantă medicinală suculentă.", succulentType);
+            p2.setImages(List.of(new PlantImage(0, "samples/aloe.jpg")));
+            p2 = plantRepository.save(p2);
+
+            Zone z1 = zoneRepository.findByName("Colecția Carnivore");
+            Zone z2 = zoneRepository.findByName("Grădina de Rocă");
+            plantInstanceRepository.save(new PlantInstance(p1, z1, 4, 65.0, "Bună", "samples/nepenthes-instance.jpg"));
+            plantInstanceRepository.save(new PlantInstance(p2, z2, 2, 32.5, "Excelentă", "samples/aloe-instance.jpg"));
+        }
+    }
+}
+</file>
+
+<file path="src/main/java/model/DatabaseConnection.java">
+package model;
+
+import java.nio.file.Path;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.sql.Statement;
+
+public final class DatabaseConnection {
+    private static final String DB_URL = "jdbc:sqlite:" + Path.of("botanical_garden.db").toAbsolutePath();
+
+    private DatabaseConnection() {
+    }
+
+    public static Connection getConnection() throws SQLException {
+        return DriverManager.getConnection(DB_URL);
+    }
+
+    public static void initializeDatabase() {
+        try (Connection connection = getConnection(); Statement statement = connection.createStatement()) {
+            statement.execute("""
+                    PRAGMA foreign_keys = ON;
+                    """);
+
+            statement.execute("""
+                    CREATE TABLE IF NOT EXISTS plant_type (
+                        type_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        type_name TEXT NOT NULL UNIQUE
+                    )
+                    """);
+
+            statement.execute("""
+                    CREATE TABLE IF NOT EXISTS zone (
+                        zone_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        zone_name TEXT NOT NULL UNIQUE,
+                        description TEXT
+                    )
+                    """);
+
+            statement.execute("""
+                    CREATE TABLE IF NOT EXISTS plant (
+                        plant_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        name TEXT NOT NULL,
+                        species TEXT NOT NULL,
+                        type_id INTEGER NOT NULL,
+                        is_carnivorous INTEGER NOT NULL,
+                        description TEXT,
+                        UNIQUE(name, species),
+                        FOREIGN KEY(type_id) REFERENCES plant_type(type_id)
+                    )
+                    """);
+
+            statement.execute("""
+                    CREATE TABLE IF NOT EXISTS plant_image (
+                        image_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        plant_id INTEGER NOT NULL,
+                        image_path TEXT NOT NULL,
+                        FOREIGN KEY(plant_id) REFERENCES plant(plant_id) ON DELETE CASCADE
+                    )
+                    """);
+
+            statement.execute("""
+                    CREATE TABLE IF NOT EXISTS plant_instance (
+                        instance_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        plant_id INTEGER NOT NULL,
+                        zone_id INTEGER NOT NULL,
+                        age INTEGER NOT NULL,
+                        height_cm REAL NOT NULL,
+                        health_status TEXT NOT NULL,
+                        image_path TEXT,
+                        FOREIGN KEY(plant_id) REFERENCES plant(plant_id) ON DELETE CASCADE,
+                        FOREIGN KEY(zone_id) REFERENCES zone(zone_id)
+                    )
+                    """);
+        } catch (SQLException exception) {
+            throw new RuntimeException("Database initialization failed", exception);
+        }
+    }
+}
+</file>
+
+<file path="src/main/java/model/Plant.java">
+package model;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Plant {
+    private int id;
+    private String name;
+    private String species;
+    private boolean carnivorous;
+    private String description;
+    private PlantType type;
+    private List<PlantImage> images = new ArrayList<>();
+
+    public Plant() {
+    }
+
+    public Plant(int id, String name, String species, boolean carnivorous, String description, PlantType type) {
+        this.id = id;
+        this.name = name;
+        this.species = species;
+        this.carnivorous = carnivorous;
+        this.description = description;
+        this.type = type;
+    }
+
+    public Plant(String name, String species, boolean carnivorous, String description, PlantType type) {
+        this.name = name;
+        this.species = species;
+        this.carnivorous = carnivorous;
+        this.description = description;
+        this.type = type;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getSpecies() {
+        return species;
+    }
+
+    public void setSpecies(String species) {
+        this.species = species;
+    }
+
+    public boolean isCarnivorous() {
+        return carnivorous;
+    }
+
+    public void setCarnivorous(boolean carnivorous) {
+        this.carnivorous = carnivorous;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public PlantType getType() {
+        return type;
+    }
+
+    public void setType(PlantType type) {
+        this.type = type;
+    }
+
+    public List<PlantImage> getImages() {
+        return images;
+    }
+
+    public void setImages(List<PlantImage> images) {
+        this.images = images;
+    }
+
+    public String getImagePathsAsText() {
+        StringBuilder builder = new StringBuilder();
+        for (int i = 0; i < images.size(); i++) {
+            builder.append(images.get(i).getPath());
+            if (i < images.size() - 1) {
+                builder.append(", ");
+            }
+        }
+        return builder.toString();
+    }
+
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        Plant other = (Plant) obj;
+        return id == other.id;
+    }
+
+    @Override
+    public int hashCode() {
+        return Integer.hashCode(id);
+    }
+
+}
+</file>
+
+<file path="src/main/java/model/PlantImage.java">
+package model;
+
+public class PlantImage {
+    private int id;
+    private int plantId;
+    private String path;
+
+    public PlantImage() {
+    }
+
+    public PlantImage(int id, int plantId, String path) {
+        this.id = id;
+        this.plantId = plantId;
+        this.path = path;
+    }
+
+    public PlantImage(int plantId, String path) {
+        this.plantId = plantId;
+        this.path = path;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public int getPlantId() {
+        return plantId;
+    }
+
+    public void setPlantId(int plantId) {
+        this.plantId = plantId;
+    }
+
+    public String getPath() {
+        return path;
+    }
+
+    public void setPath(String path) {
+        this.path = path;
+    }
+}
+</file>
+
+<file path="src/main/java/model/PlantInstance.java">
+package model;
+
+public class PlantInstance {
+    private int id;
+    private Plant plant;
+    private Zone zone;
+    private int age;
+    private double heightCm;
+    private String healthStatus;
+    private String imagePath;
+
+    public PlantInstance() {
+    }
+
+    public PlantInstance(int id, Plant plant, Zone zone, int age, double heightCm, String healthStatus, String imagePath) {
+        this.id = id;
+        this.plant = plant;
+        this.zone = zone;
+        this.age = age;
+        this.heightCm = heightCm;
+        this.healthStatus = healthStatus;
+        this.imagePath = imagePath;
+    }
+
+    public PlantInstance(Plant plant, Zone zone, int age, double heightCm, String healthStatus, String imagePath) {
+        this.plant = plant;
+        this.zone = zone;
+        this.age = age;
+        this.heightCm = heightCm;
+        this.healthStatus = healthStatus;
+        this.imagePath = imagePath;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public Plant getPlant() {
+        return plant;
+    }
+
+    public void setPlant(Plant plant) {
+        this.plant = plant;
+    }
+
+    public Zone getZone() {
+        return zone;
+    }
+
+    public void setZone(Zone zone) {
+        this.zone = zone;
+    }
+
+    public int getAge() {
+        return age;
+    }
+
+    public void setAge(int age) {
+        this.age = age;
+    }
+
+    public double getHeightCm() {
+        return heightCm;
+    }
+
+    public void setHeightCm(double heightCm) {
+        this.heightCm = heightCm;
+    }
+
+    public String getHealthStatus() {
+        return healthStatus;
+    }
+
+    public void setHealthStatus(String healthStatus) {
+        this.healthStatus = healthStatus;
+    }
+
+    public String getImagePath() {
+        return imagePath;
+    }
+
+    public void setImagePath(String imagePath) {
+        this.imagePath = imagePath;
+    }
+}
+</file>
+
+<file path="src/main/java/model/PlantInstanceRepository.java">
+package model;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.List;
+
+public class PlantInstanceRepository {
+
+    public PlantInstance save(PlantInstance instance) {
+        String sql = "INSERT INTO plant_instance(plant_id, zone_id, age, height_cm, health_status, image_path) VALUES(?,?,?,?,?,?)";
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+
+            statement.setInt(1, instance.getPlant().getId());
+            statement.setInt(2, instance.getZone().getId());
+            statement.setInt(3, instance.getAge());
+            statement.setDouble(4, instance.getHeightCm());
+            statement.setString(5, instance.getHealthStatus());
+            statement.setString(6, instance.getImagePath());
+            statement.executeUpdate();
+
+            try (ResultSet keys = statement.getGeneratedKeys()) {
+                if (keys.next()) {
+                    instance.setId(keys.getInt(1));
+                }
+            }
+            return instance;
+        } catch (SQLException exception) {
+            throw new RuntimeException("Could not save plant instance", exception);
+        }
+    }
+
+    public void update(PlantInstance instance) {
+        String sql = "UPDATE plant_instance SET plant_id=?, zone_id=?, age=?, height_cm=?, health_status=?, image_path=? WHERE instance_id=?";
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, instance.getPlant().getId());
+            statement.setInt(2, instance.getZone().getId());
+            statement.setInt(3, instance.getAge());
+            statement.setDouble(4, instance.getHeightCm());
+            statement.setString(5, instance.getHealthStatus());
+            statement.setString(6, instance.getImagePath());
+            statement.setInt(7, instance.getId());
+            statement.executeUpdate();
+        } catch (SQLException exception) {
+            throw new RuntimeException("Could not update plant instance", exception);
+        }
+    }
+
+    public void delete(int instanceId) {
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement("DELETE FROM plant_instance WHERE instance_id=?")) {
+            statement.setInt(1, instanceId);
+            statement.executeUpdate();
+        } catch (SQLException exception) {
+            throw new RuntimeException("Could not delete plant instance", exception);
+        }
+    }
+
+    public List<PlantInstance> findAll() {
+        String sql = baseQuery() + " ORDER BY z.zone_name, p.species, p.name";
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql);
+             ResultSet resultSet = statement.executeQuery()) {
+            return mapInstances(resultSet);
+        } catch (SQLException exception) {
+            throw new RuntimeException("Could not load plant instances", exception);
+        }
+    }
+
+    public PlantInstance findById(int id) {
+        String sql = baseQuery() + " WHERE i.instance_id = ?";
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, id);
+            try (ResultSet resultSet = statement.executeQuery()) {
+                List<PlantInstance> instances = mapInstances(resultSet);
+                return instances.isEmpty() ? null : instances.get(0);
+            }
+        } catch (SQLException exception) {
+            throw new RuntimeException("Could not load plant instance by id", exception);
+        }
+    }
+
+    public List<PlantInstance> findBySpecies(String species) {
+        String sql = baseQuery() + " WHERE lower(p.species) LIKE lower(?) ORDER BY z.zone_name, p.name";
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, "%" + species.trim() + "%");
+            try (ResultSet resultSet = statement.executeQuery()) {
+                return mapInstances(resultSet);
+            }
+        } catch (SQLException exception) {
+            throw new RuntimeException("Could not search instances by species", exception);
+        }
+    }
+
+    private String baseQuery() {
+        return """
+                SELECT i.instance_id, i.age, i.height_cm, i.health_status, i.image_path,
+                       p.plant_id, p.name, p.species, p.is_carnivorous, p.description,
+                       t.type_id, t.type_name,
+                       z.zone_id, z.zone_name, z.description AS zone_description
+                FROM plant_instance i
+                JOIN plant p ON i.plant_id = p.plant_id
+                JOIN plant_type t ON p.type_id = t.type_id
+                JOIN zone z ON i.zone_id = z.zone_id
+                """;
+    }
+
+    private List<PlantInstance> mapInstances(ResultSet resultSet) throws SQLException {
+        List<PlantInstance> instances = new ArrayList<>();
+        while (resultSet.next()) {
+            PlantType type = new PlantType(resultSet.getInt("type_id"), resultSet.getString("type_name"));
+            Plant plant = new Plant(
+                    resultSet.getInt("plant_id"),
+                    resultSet.getString("name"),
+                    resultSet.getString("species"),
+                    resultSet.getInt("is_carnivorous") == 1,
+                    resultSet.getString("description"),
+                    type
+            );
+            Zone zone = new Zone(
+                    resultSet.getInt("zone_id"),
+                    resultSet.getString("zone_name"),
+                    resultSet.getString("zone_description")
+            );
+            PlantInstance instance = new PlantInstance(
+                    resultSet.getInt("instance_id"),
+                    plant,
+                    zone,
+                    resultSet.getInt("age"),
+                    resultSet.getDouble("height_cm"),
+                    resultSet.getString("health_status"),
+                    resultSet.getString("image_path")
+            );
+            instances.add(instance);
+        }
+        return instances;
+    }
+}
+</file>
+
+<file path="src/main/java/model/PlantInstanceService.java">
+package model;
+
+import java.util.List;
+
+public class PlantInstanceService {
+    private final PlantInstanceRepository plantInstanceRepository;
+    private final PlantRepository plantRepository;
+    private final ZoneRepository zoneRepository;
+
+    public PlantInstanceService(PlantInstanceRepository plantInstanceRepository,
+                                PlantRepository plantRepository,
+                                ZoneRepository zoneRepository) {
+        this.plantInstanceRepository = plantInstanceRepository;
+        this.plantRepository = plantRepository;
+        this.zoneRepository = zoneRepository;
+    }
+
+    public List<PlantInstance> getAllInstances() {
+        return plantInstanceRepository.findAll();
+    }
+
+    public List<PlantInstance> searchBySpecies(String species) {
+        if (species == null || species.isBlank()) {
+            throw new IllegalArgumentException("Specia este obligatorie pentru căutare.");
+        }
+        return plantInstanceRepository.findBySpecies(species.trim());
+    }
+
+    public PlantInstance addInstance(Plant plant, Zone zone, int age, double heightCm, String healthStatus, String imagePath) {
+        validateInstance(plant, zone, age, heightCm, healthStatus, null);
+        PlantInstance instance = new PlantInstance(plant, zone, age, heightCm, healthStatus.trim(), safeText(imagePath));
+        return plantInstanceRepository.save(instance);
+    }
+
+    public void updateInstance(int id, Plant plant, Zone zone, int age, double heightCm, String healthStatus, String imagePath) {
+        if (plantInstanceRepository.findById(id) == null) {
+            throw new IllegalArgumentException("Exemplarul selectat nu există.");
+        }
+        validateInstance(plant, zone, age, heightCm, healthStatus, id);
+        PlantInstance instance = new PlantInstance(id, plant, zone, age, heightCm, healthStatus.trim(), safeText(imagePath));
+        plantInstanceRepository.update(instance);
+    }
+
+    public void deleteInstance(int id) {
+        if (plantInstanceRepository.findById(id) == null) {
+            throw new IllegalArgumentException("Exemplarul selectat nu există.");
+        }
+        plantInstanceRepository.delete(id);
+    }
+
+    public List<Zone> getZones() {
+        return zoneRepository.findAll();
+    }
+
+    private void validateInstance(Plant plant, Zone zone, int age, double heightCm, String healthStatus, Integer excludeId) {
+        if (plant == null || plantRepository.findById(plant.getId()) == null) {
+            throw new IllegalArgumentException("Planta selectată este invalidă.");
+        }
+        if (zone == null || zoneRepository.findById(zone.getId()) == null) {
+            throw new IllegalArgumentException("Zona selectată este invalidă.");
+        }
+        if (age < 0) {
+            throw new IllegalArgumentException("Vârsta nu poate fi negativă.");
+        }
+        if (heightCm < 0) {
+            throw new IllegalArgumentException("Înălțimea nu poate fi negativă.");
+        }
+        if (healthStatus == null || healthStatus.isBlank()) {
+            throw new IllegalArgumentException("Starea de sănătate este obligatorie.");
+        }
+    }
+
+    private String safeText(String text) {
+        return text == null ? "" : text.trim();
+    }
+}
+</file>
+
+<file path="src/main/java/model/PlantRepository.java">
+package model;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+public class PlantRepository {
+
+    public Plant save(Plant plant) {
+        String sql = "INSERT INTO plant(name, species, type_id, is_carnivorous, description) VALUES(?,?,?,?,?)";
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+
+            statement.setString(1, plant.getName());
+            statement.setString(2, plant.getSpecies());
+            statement.setInt(3, plant.getType().getId());
+            statement.setInt(4, plant.isCarnivorous() ? 1 : 0);
+            statement.setString(5, plant.getDescription());
+            statement.executeUpdate();
+
+            try (ResultSet keys = statement.getGeneratedKeys()) {
+                if (keys.next()) {
+                    plant.setId(keys.getInt(1));
+                }
+            }
+
+            saveImages(connection, plant);
+            return plant;
+        } catch (SQLException exception) {
+            throw new RuntimeException("Could not save plant", exception);
+        }
+    }
+
+    public void update(Plant plant) {
+        String sql = "UPDATE plant SET name=?, species=?, type_id=?, is_carnivorous=?, description=? WHERE plant_id=?";
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setString(1, plant.getName());
+            statement.setString(2, plant.getSpecies());
+            statement.setInt(3, plant.getType().getId());
+            statement.setInt(4, plant.isCarnivorous() ? 1 : 0);
+            statement.setString(5, plant.getDescription());
+            statement.setInt(6, plant.getId());
+            statement.executeUpdate();
+
+            deleteImages(connection, plant.getId());
+            saveImages(connection, plant);
+        } catch (SQLException exception) {
+            throw new RuntimeException("Could not update plant", exception);
+        }
+    }
+
+    public void delete(int plantId) {
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement("DELETE FROM plant WHERE plant_id=?")) {
+            statement.setInt(1, plantId);
+            statement.executeUpdate();
+        } catch (SQLException exception) {
+            throw new RuntimeException("Could not delete plant", exception);
+        }
+    }
+
+    public List<Plant> findAll() {
+        String sql = """
+                SELECT p.plant_id, p.name, p.species, p.is_carnivorous, p.description,
+                       t.type_id, t.type_name
+                FROM plant p
+                JOIN plant_type t ON p.type_id = t.type_id
+                ORDER BY t.type_name, p.species, p.name
+                """;
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql);
+             ResultSet resultSet = statement.executeQuery()) {
+
+            List<Plant> plants = new ArrayList<>();
+            Map<Integer, List<PlantImage>> imagesByPlant = loadImages(connection);
+            while (resultSet.next()) {
+                PlantType type = new PlantType(resultSet.getInt("type_id"), resultSet.getString("type_name"));
+                Plant plant = new Plant(
+                        resultSet.getInt("plant_id"),
+                        resultSet.getString("name"),
+                        resultSet.getString("species"),
+                        resultSet.getInt("is_carnivorous") == 1,
+                        resultSet.getString("description"),
+                        type
+                );
+                plant.setImages(imagesByPlant.getOrDefault(plant.getId(), new ArrayList<>()));
+                plants.add(plant);
+            }
+            return plants;
+        } catch (SQLException exception) {
+            throw new RuntimeException("Could not load plants", exception);
+        }
+    }
+
+    public Plant findById(int id) {
+        String sql = """
+                SELECT p.plant_id, p.name, p.species, p.is_carnivorous, p.description,
+                       t.type_id, t.type_name
+                FROM plant p
+                JOIN plant_type t ON p.type_id = t.type_id
+                WHERE p.plant_id = ?
+                """;
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, id);
+            try (ResultSet resultSet = statement.executeQuery()) {
+                if (resultSet.next()) {
+                    Plant plant = new Plant(
+                            resultSet.getInt("plant_id"),
+                            resultSet.getString("name"),
+                            resultSet.getString("species"),
+                            resultSet.getInt("is_carnivorous") == 1,
+                            resultSet.getString("description"),
+                            new PlantType(resultSet.getInt("type_id"), resultSet.getString("type_name"))
+                    );
+                    plant.setImages(loadImagesForPlant(connection, plant.getId()));
+                    return plant;
+                }
+                return null;
+            }
+        } catch (SQLException exception) {
+            throw new RuntimeException("Could not load plant by id", exception);
+        }
+    }
+
+    public boolean existsDuplicate(String name, String species, Integer excludeId) {
+        String sql = "SELECT COUNT(*) FROM plant WHERE lower(name)=lower(?) AND lower(species)=lower(?) AND (? IS NULL OR plant_id <> ?)";
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, name.trim());
+            statement.setString(2, species.trim());
+            if (excludeId == null) {
+                statement.setNull(3, java.sql.Types.INTEGER);
+                statement.setNull(4, java.sql.Types.INTEGER);
+            } else {
+                statement.setInt(3, excludeId);
+                statement.setInt(4, excludeId);
+            }
+            try (ResultSet resultSet = statement.executeQuery()) {
+                return resultSet.next() && resultSet.getInt(1) > 0;
+            }
+        } catch (SQLException exception) {
+            throw new RuntimeException("Could not check plant duplicate", exception);
+        }
+    }
+
+    public List<Plant> filter(String typeName, String species, Boolean carnivorous) {
+        StringBuilder sql = new StringBuilder("""
+                SELECT p.plant_id, p.name, p.species, p.is_carnivorous, p.description,
+                       t.type_id, t.type_name
+                FROM plant p
+                JOIN plant_type t ON p.type_id = t.type_id
+                WHERE 1=1
+                """);
+        List<Object> params = new ArrayList<>();
+
+        if (typeName != null && !typeName.isBlank()) {
+            sql.append(" AND lower(t.type_name)=lower(?) ");
+            params.add(typeName.trim());
+        }
+        if (species != null && !species.isBlank()) {
+            sql.append(" AND lower(p.species) LIKE lower(?) ");
+            params.add("%" + species.trim() + "%");
+        }
+        if (carnivorous != null) {
+            sql.append(" AND p.is_carnivorous=? ");
+            params.add(carnivorous ? 1 : 0);
+        }
+        sql.append(" ORDER BY t.type_name, p.species, p.name ");
+
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql.toString())) {
+            for (int i = 0; i < params.size(); i++) {
+                statement.setObject(i + 1, params.get(i));
+            }
+            try (ResultSet resultSet = statement.executeQuery()) {
+                Map<Integer, List<PlantImage>> imagesByPlant = loadImages(connection);
+                List<Plant> plants = new ArrayList<>();
+                while (resultSet.next()) {
+                    Plant plant = new Plant(
+                            resultSet.getInt("plant_id"),
+                            resultSet.getString("name"),
+                            resultSet.getString("species"),
+                            resultSet.getInt("is_carnivorous") == 1,
+                            resultSet.getString("description"),
+                            new PlantType(resultSet.getInt("type_id"), resultSet.getString("type_name"))
+                    );
+                    plant.setImages(imagesByPlant.getOrDefault(plant.getId(), new ArrayList<>()));
+                    plants.add(plant);
+                }
+                return plants;
+            }
+        } catch (SQLException exception) {
+            throw new RuntimeException("Could not filter plants", exception);
+        }
+    }
+
+    private void saveImages(Connection connection, Plant plant) throws SQLException {
+        if (plant.getImages() == null || plant.getImages().isEmpty()) {
+            return;
+        }
+        try (PreparedStatement statement = connection.prepareStatement("INSERT INTO plant_image(plant_id, image_path) VALUES(?,?)")) {
+            for (PlantImage image : plant.getImages()) {
+                statement.setInt(1, plant.getId());
+                statement.setString(2, image.getPath());
+                statement.addBatch();
+            }
+            statement.executeBatch();
+        }
+    }
+
+    private void deleteImages(Connection connection, int plantId) throws SQLException {
+        try (PreparedStatement statement = connection.prepareStatement("DELETE FROM plant_image WHERE plant_id=?")) {
+            statement.setInt(1, plantId);
+            statement.executeUpdate();
+        }
+    }
+
+    private Map<Integer, List<PlantImage>> loadImages(Connection connection) throws SQLException {
+        Map<Integer, List<PlantImage>> result = new HashMap<>();
+        try (PreparedStatement statement = connection.prepareStatement("SELECT image_id, plant_id, image_path FROM plant_image");
+             ResultSet resultSet = statement.executeQuery()) {
+            while (resultSet.next()) {
+                PlantImage image = new PlantImage(
+                        resultSet.getInt("image_id"),
+                        resultSet.getInt("plant_id"),
+                        resultSet.getString("image_path")
+                );
+                result.computeIfAbsent(image.getPlantId(), key -> new ArrayList<>()).add(image);
+            }
+        }
+        return result;
+    }
+
+    private List<PlantImage> loadImagesForPlant(Connection connection, int plantId) throws SQLException {
+        List<PlantImage> images = new ArrayList<>();
+        try (PreparedStatement statement = connection.prepareStatement("SELECT image_id, plant_id, image_path FROM plant_image WHERE plant_id=?")) {
+            statement.setInt(1, plantId);
+            try (ResultSet resultSet = statement.executeQuery()) {
+                while (resultSet.next()) {
+                    images.add(new PlantImage(
+                            resultSet.getInt("image_id"),
+                            resultSet.getInt("plant_id"),
+                            resultSet.getString("image_path")
+                    ));
+                }
+            }
+        }
+        return images;
+    }
+}
+</file>
+
+<file path="src/main/java/model/PlantService.java">
+package model;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class PlantService {
+    private final PlantRepository plantRepository;
+    private final PlantTypeRepository plantTypeRepository;
+
+    public PlantService(PlantRepository plantRepository, PlantTypeRepository plantTypeRepository) {
+        this.plantRepository = plantRepository;
+        this.plantTypeRepository = plantTypeRepository;
+    }
+
+    public List<Plant> getAllPlants() {
+        return plantRepository.findAll();
+    }
+
+    public List<Plant> filterPlants(String type, String species, Boolean carnivorous) {
+        return plantRepository.filter(type, species, carnivorous);
+    }
+
+    public Plant addPlant(String name, String species, PlantType type, boolean carnivorous, String description, String imagePathsText) {
+        validatePlant(name, species, type, null);
+        Plant plant = new Plant(name.trim(), species.trim(), carnivorous, safeText(description), type);
+        plant.setImages(parseImages(imagePathsText));
+        return plantRepository.save(plant);
+    }
+
+    public void updatePlant(int id, String name, String species, PlantType type, boolean carnivorous, String description, String imagePathsText) {
+        if (plantRepository.findById(id) == null) {
+            throw new IllegalArgumentException("Planta selectată nu există.");
+        }
+        validatePlant(name, species, type, id);
+        Plant plant = new Plant(id, name.trim(), species.trim(), carnivorous, safeText(description), type);
+        plant.setImages(parseImages(imagePathsText));
+        plantRepository.update(plant);
+    }
+
+    public void deletePlant(int id) {
+        if (plantRepository.findById(id) == null) {
+            throw new IllegalArgumentException("Planta selectată nu există.");
+        }
+        plantRepository.delete(id);
+    }
+
+    public List<PlantType> getPlantTypes() {
+        return plantTypeRepository.findAll();
+    }
+
+    private void validatePlant(String name, String species, PlantType type, Integer excludeId) {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Denumirea plantei este obligatorie.");
+        }
+        if (species == null || species.isBlank()) {
+            throw new IllegalArgumentException("Specia este obligatorie.");
+        }
+        if (type == null || plantTypeRepository.findById(type.getId()) == null) {
+            throw new IllegalArgumentException("Tipul plantei este invalid.");
+        }
+        if (plantRepository.existsDuplicate(name, species, excludeId)) {
+            throw new IllegalArgumentException("Există deja o plantă cu aceeași denumire și specie.");
+        }
+    }
+
+    private List<PlantImage> parseImages(String imagePathsText) {
+        List<PlantImage> images = new ArrayList<>();
+        if (imagePathsText == null || imagePathsText.isBlank()) {
+            return images;
+        }
+        String[] tokens = imagePathsText.split(",");
+        for (String token : tokens) {
+            String path = token.trim();
+            if (!path.isBlank()) {
+                images.add(new PlantImage(0, path));
+            }
+        }
+        return images;
+    }
+
+    private String safeText(String text) {
+        return text == null ? "" : text.trim();
+    }
+}
+</file>
+
+<file path="src/main/java/model/PlantType.java">
+package model;
+
+public class PlantType {
+    private int id;
+    private String name;
+
+    public PlantType() {
+    }
+
+    public PlantType(int id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+
+    public PlantType(String name) {
+        this.name = name;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    @Override
+    public String toString() {
+        return name;
+    }
+
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        PlantType other = (PlantType) obj;
+        return id == other.id;
+    }
+
+    @Override
+    public int hashCode() {
+        return Integer.hashCode(id);
+    }
+
+}
+</file>
+
+<file path="src/main/java/model/PlantTypeRepository.java">
+package model;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.List;
+
+public class PlantTypeRepository {
+
+    public List<PlantType> findAll() {
+        List<PlantType> result = new ArrayList<>();
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement("SELECT type_id, type_name FROM plant_type ORDER BY type_name");
+             ResultSet resultSet = statement.executeQuery()) {
+            while (resultSet.next()) {
+                result.add(new PlantType(resultSet.getInt("type_id"), resultSet.getString("type_name")));
+            }
+        } catch (SQLException exception) {
+            throw new RuntimeException("Could not load plant types", exception);
+        }
+        return result;
+    }
+
+    public PlantType findById(int id) {
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement("SELECT type_id, type_name FROM plant_type WHERE type_id=?")) {
+            statement.setInt(1, id);
+            try (ResultSet resultSet = statement.executeQuery()) {
+                return resultSet.next() ? new PlantType(resultSet.getInt("type_id"), resultSet.getString("type_name")) : null;
+            }
+        } catch (SQLException exception) {
+            throw new RuntimeException("Could not load plant type by id", exception);
+        }
+    }
+
+    public PlantType save(String name) {
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(
+                     "INSERT OR IGNORE INTO plant_type(type_name) VALUES(?)", Statement.RETURN_GENERATED_KEYS)) {
+            statement.setString(1, name);
+            statement.executeUpdate();
+        } catch (SQLException exception) {
+            throw new RuntimeException("Could not save plant type", exception);
+        }
+        return findByName(name);
+    }
+
+    public PlantType findByName(String name) {
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement("SELECT type_id, type_name FROM plant_type WHERE lower(type_name)=lower(?)")) {
+            statement.setString(1, name);
+            try (ResultSet resultSet = statement.executeQuery()) {
+                return resultSet.next() ? new PlantType(resultSet.getInt("type_id"), resultSet.getString("type_name")) : null;
+            }
+        } catch (SQLException exception) {
+            throw new RuntimeException("Could not load plant type by name", exception);
+        }
+    }
+}
+</file>
+
+<file path="src/main/java/model/Zone.java">
+package model;
+
+public class Zone {
+    private int id;
+    private String name;
+    private String description;
+
+    public Zone() {
+    }
+
+    public Zone(int id, String name, String description) {
+        this.id = id;
+        this.name = name;
+        this.description = description;
+    }
+
+    public Zone(String name, String description) {
+        this.name = name;
+        this.description = description;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    @Override
+    public String toString() {
+        return name;
+    }
+
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        Zone other = (Zone) obj;
+        return id == other.id;
+    }
+
+    @Override
+    public int hashCode() {
+        return Integer.hashCode(id);
+    }
+
+}
+</file>
+
+<file path="src/main/java/model/ZoneRepository.java">
+package model;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.List;
+
+public class ZoneRepository {
+
+    public List<Zone> findAll() {
+        List<Zone> result = new ArrayList<>();
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement("SELECT zone_id, zone_name, description FROM zone ORDER BY zone_name");
+             ResultSet resultSet = statement.executeQuery()) {
+            while (resultSet.next()) {
+                result.add(new Zone(resultSet.getInt("zone_id"), resultSet.getString("zone_name"), resultSet.getString("description")));
+            }
+        } catch (SQLException exception) {
+            throw new RuntimeException("Could not load zones", exception);
+        }
+        return result;
+    }
+
+    public Zone findById(int id) {
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement("SELECT zone_id, zone_name, description FROM zone WHERE zone_id=?")) {
+            statement.setInt(1, id);
+            try (ResultSet resultSet = statement.executeQuery()) {
+                return resultSet.next() ? new Zone(resultSet.getInt("zone_id"), resultSet.getString("zone_name"), resultSet.getString("description")) : null;
+            }
+        } catch (SQLException exception) {
+            throw new RuntimeException("Could not load zone by id", exception);
+        }
+    }
+
+    public Zone save(String name, String description) {
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(
+                     "INSERT OR IGNORE INTO zone(zone_name, description) VALUES(?,?)", Statement.RETURN_GENERATED_KEYS)) {
+            statement.setString(1, name);
+            statement.setString(2, description);
+            statement.executeUpdate();
+        } catch (SQLException exception) {
+            throw new RuntimeException("Could not save zone", exception);
+        }
+        return findByName(name);
+    }
+
+    public Zone findByName(String name) {
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement("SELECT zone_id, zone_name, description FROM zone WHERE lower(zone_name)=lower(?)")) {
+            statement.setString(1, name);
+            try (ResultSet resultSet = statement.executeQuery()) {
+                return resultSet.next() ? new Zone(resultSet.getInt("zone_id"), resultSet.getString("zone_name"), resultSet.getString("description")) : null;
+            }
+        } catch (SQLException exception) {
+            throw new RuntimeException("Could not load zone by name", exception);
+        }
+    }
+}
+</file>
+
+<file path="src/main/java/presenter/InstancePresenter.java">
+package presenter;
+
+import model.Plant;
+import model.PlantInstance;
+import model.PlantInstanceService;
+import model.PlantService;
+import model.Zone;
+
+import java.util.List;
+
+public class InstancePresenter {
+    private final InstanceViewContract view;
+    private final PlantInstanceService instanceService;
+    private final PlantService plantService;
+
+    public InstancePresenter(InstanceViewContract view, PlantInstanceService instanceService, PlantService plantService) {
+        this.view = view;
+        this.instanceService = instanceService;
+        this.plantService = plantService;
+        this.view.setInstancePresenter(this);
+    }
+
+    public void initialize() {
+        loadPlantsAndZones();
+        loadInstances();
+    }
+
+    public void loadPlantsAndZones() {
+        view.displayPlantsForInstances(plantService.getAllPlants());
+        view.displayZones(instanceService.getZones());
+    }
+
+    public void loadInstances() {
+        view.displayInstances(instanceService.getAllInstances());
+    }
+
+    public void addInstance(Plant plant, Zone zone, String ageText, String heightText, String healthStatus, String imagePath) {
+        try {
+            int age = parseAge(ageText);
+            double height = parseHeight(heightText);
+            instanceService.addInstance(plant, zone, age, height, healthStatus, imagePath);
+            view.showInstanceMessage("Exemplarul a fost adăugat.");
+            view.clearInstanceForm();
+            loadInstances();
+        } catch (IllegalArgumentException exception) {
+            view.showInstanceMessage(exception.getMessage());
+        }
+    }
+
+    public void updateInstance(int id, Plant plant, Zone zone, String ageText, String heightText, String healthStatus, String imagePath) {
+        try {
+            int age = parseAge(ageText);
+            double height = parseHeight(heightText);
+            instanceService.updateInstance(id, plant, zone, age, height, healthStatus, imagePath);
+            view.showInstanceMessage("Exemplarul a fost actualizat.");
+            view.clearInstanceForm();
+            loadInstances();
+        } catch (IllegalArgumentException exception) {
+            view.showInstanceMessage(exception.getMessage());
+        }
+    }
+
+    public void deleteInstance(PlantInstance instance) {
+        if (instance == null) {
+            view.showInstanceMessage("Selectează un exemplar.");
+            return;
+        }
+        try {
+            instanceService.deleteInstance(instance.getId());
+            view.showInstanceMessage("Exemplarul a fost șters.");
+            view.clearInstanceForm();
+            loadInstances();
+        } catch (IllegalArgumentException exception) {
+            view.showInstanceMessage(exception.getMessage());
+        }
+    }
+
+    public void searchBySpecies(String species) {
+        try {
+            List<PlantInstance> result = instanceService.searchBySpecies(species);
+            view.displayInstances(result);
+            view.showInstanceMessage(result.isEmpty() ? "Nu există exemplare pentru specia dată." : "Căutarea a fost executată.");
+        } catch (IllegalArgumentException exception) {
+            view.showInstanceMessage(exception.getMessage());
+        }
+    }
+
+    public void clearSearch() {
+        loadInstances();
+        view.showInstanceMessage("Lista completă a exemplarelor a fost reîncărcată.");
+    }
+
+    public void instanceSelected(PlantInstance instance) {
+        if (instance == null) {
+            view.clearInstanceForm();
+            return;
+        }
+        view.populateInstanceForm(instance);
+        view.showInstanceImagePreview(instance.getImagePath());
+    }
+
+    public void previewImage(String path) {
+        view.showInstanceImagePreview(path);
+    }
+
+    private int parseAge(String ageText) {
+        try {
+            return Integer.parseInt(ageText.trim());
+        } catch (Exception exception) {
+            throw new IllegalArgumentException("Vârsta trebuie să fie număr întreg.");
+        }
+    }
+
+    private double parseHeight(String heightText) {
+        try {
+            return Double.parseDouble(heightText.trim());
+        } catch (Exception exception) {
+            throw new IllegalArgumentException("Înălțimea trebuie să fie număr.");
+        }
+    }
+}
+</file>
+
+<file path="src/main/java/presenter/InstanceViewContract.java">
+package presenter;
+
+import model.Plant;
+import model.PlantInstance;
+import model.Zone;
+
+import java.util.List;
+
+public interface InstanceViewContract {
+    void setInstancePresenter(InstancePresenter presenter);
+    void displayInstances(List<PlantInstance> instances);
+    void displayPlantsForInstances(List<Plant> plants);
+    void displayZones(List<Zone> zones);
+    void showInstanceMessage(String message);
+    void populateInstanceForm(PlantInstance instance);
+    void clearInstanceForm();
+    void showInstanceImagePreview(String path);
+}
+</file>
+
+<file path="src/main/java/presenter/PlantPresenter.java">
+package presenter;
+
+import model.Plant;
+import model.PlantService;
+import model.PlantType;
+
+import java.util.List;
+
+public class PlantPresenter {
+    private final PlantViewContract view;
+    private final PlantService plantService;
+
+    public PlantPresenter(PlantViewContract view, PlantService plantService) {
+        this.view = view;
+        this.plantService = plantService;
+        this.view.setPlantPresenter(this);
+    }
+
+    public void initialize() {
+        loadPlantTypes();
+        loadPlants();
+    }
+
+    public void loadPlants() {
+        view.displayPlants(plantService.getAllPlants());
+    }
+
+    public void loadPlantTypes() {
+        view.displayPlantTypes(plantService.getPlantTypes());
+    }
+
+    public void addPlant(String name, String species, PlantType type, boolean carnivorous, String description, String imagePaths) {
+        try {
+            plantService.addPlant(name, species, type, carnivorous, description, imagePaths);
+            view.showPlantMessage("Planta a fost adăugată.");
+            view.clearPlantForm();
+            loadPlants();
+        } catch (IllegalArgumentException exception) {
+            view.showPlantMessage(exception.getMessage());
+        }
+    }
+
+    public void updatePlant(int id, String name, String species, PlantType type, boolean carnivorous, String description, String imagePaths) {
+        try {
+            plantService.updatePlant(id, name, species, type, carnivorous, description, imagePaths);
+            view.showPlantMessage("Planta a fost actualizată.");
+            view.clearPlantForm();
+            loadPlants();
+        } catch (IllegalArgumentException exception) {
+            view.showPlantMessage(exception.getMessage());
+        }
+    }
+
+    public void deletePlant(Plant plant) {
+        if (plant == null) {
+            view.showPlantMessage("Selectează o plantă.");
+            return;
+        }
+        try {
+            plantService.deletePlant(plant.getId());
+            view.showPlantMessage("Planta a fost ștearsă.");
+            view.clearPlantForm();
+            loadPlants();
+        } catch (IllegalArgumentException exception) {
+            view.showPlantMessage(exception.getMessage());
+        }
+    }
+
+    public void filterPlants(String typeName, String species, Boolean carnivorous) {
+        List<Plant> result = plantService.filterPlants(typeName, species, carnivorous);
+        view.displayPlants(result);
+        view.showPlantMessage(result.isEmpty() ? "Nu există plante pentru filtrul selectat." : "Filtrarea a fost aplicată.");
+    }
+
+    public void clearFilters() {
+        loadPlants();
+        view.showPlantMessage("Filtrele au fost resetate.");
+    }
+
+    public void plantSelected(Plant plant) {
+        if (plant == null) {
+            view.clearPlantForm();
+            return;
+        }
+        view.populatePlantForm(plant);
+        String path = plant.getImages().isEmpty() ? "" : plant.getImages().get(0).getPath();
+        view.showPlantImagePreview(path);
+    }
+
+    public void previewImage(String path) {
+        view.showPlantImagePreview(path);
+    }
+}
+</file>
+
+<file path="src/main/java/presenter/PlantViewContract.java">
+package presenter;
+
+import model.Plant;
+import model.PlantType;
+
+import java.util.List;
+
+public interface PlantViewContract {
+    void setPlantPresenter(PlantPresenter presenter);
+    void displayPlants(List<Plant> plants);
+    void displayPlantTypes(List<PlantType> types);
+    void showPlantMessage(String message);
+    void populatePlantForm(Plant plant);
+    void clearPlantForm();
+    void showPlantImagePreview(String path);
+}
+</file>
+
+<file path="src/main/java/view/InstanceManagementPane.java">
+package view;
+
+import javafx.collections.FXCollections;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.control.*;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.*;
+import model.Plant;
+import model.PlantInstance;
+import model.Zone;
+import presenter.InstancePresenter;
+import presenter.InstanceViewContract;
+
+import java.io.FileInputStream;
+import java.util.List;
+
+public class InstanceManagementPane extends BorderPane implements InstanceViewContract {
+    private InstancePresenter presenter;
+
+    private final TableView<PlantInstance> table = new TableView<>();
+    private final ComboBox<Plant> plantCombo = new ComboBox<>();
+    private final ComboBox<Zone> zoneCombo = new ComboBox<>();
+    private final TextField ageField = new TextField();
+    private final TextField heightField = new TextField();
+    private final TextField healthStatusField = new TextField();
+    private final TextField imagePathField = new TextField();
+    private final TextField speciesSearchField = new TextField();
+    private final Label messageLabel = new Label();
+    private final ImageView imageView = new ImageView();
+    private Integer selectedInstanceId;
+
+    public InstanceManagementPane() {
+        setPadding(new Insets(12));
+        setTop(buildSearch());
+        setCenter(buildCenter());
+        setRight(buildForm());
+        configureTable();
+        configurePreview();
+    }
+
+    @Override
+    public void setInstancePresenter(InstancePresenter presenter) {
+        this.presenter = presenter;
+    }
+
+    @Override
+    public void displayInstances(List<PlantInstance> instances) {
+        table.setItems(FXCollections.observableArrayList(instances));
+    }
+
+    @Override
+    public void displayPlantsForInstances(List<Plant> plants) {
+        plantCombo.setItems(FXCollections.observableArrayList(plants));
+    }
+
+    @Override
+    public void displayZones(List<Zone> zones) {
+        zoneCombo.setItems(FXCollections.observableArrayList(zones));
+    }
+
+    @Override
+    public void showInstanceMessage(String message) {
+        messageLabel.setText(message);
+    }
+
+    @Override
+    public void populateInstanceForm(PlantInstance instance) {
+        selectedInstanceId = instance.getId();
+        plantCombo.setValue(instance.getPlant());
+        zoneCombo.setValue(instance.getZone());
+        ageField.setText(String.valueOf(instance.getAge()));
+        heightField.setText(String.valueOf(instance.getHeightCm()));
+        healthStatusField.setText(instance.getHealthStatus());
+        imagePathField.setText(instance.getImagePath());
+    }
+
+    @Override
+    public void clearInstanceForm() {
+        selectedInstanceId = null;
+        plantCombo.getSelectionModel().clearSelection();
+        zoneCombo.getSelectionModel().clearSelection();
+        ageField.clear();
+        heightField.clear();
+        healthStatusField.clear();
+        imagePathField.clear();
+        table.getSelectionModel().clearSelection();
+        showInstanceImagePreview("");
+    }
+
+    @Override
+    public void showInstanceImagePreview(String path) {
+        imageView.setImage(loadImage(path));
+    }
+
+    private Pane buildSearch() {
+        HBox search = new HBox(10,
+                new Label("Caută exemplare după specie"),
+                speciesSearchField,
+                buildButton("Caută", this::search),
+                buildButton("Reset", this::resetSearch)
+        );
+        search.setAlignment(Pos.CENTER_LEFT);
+        search.setPadding(new Insets(0, 0, 12, 0));
+        return search;
+    }
+
+    private Pane buildCenter() {
+        VBox box = new VBox(10, new Label("Exemplare"), table, messageLabel);
+        VBox.setVgrow(table, Priority.ALWAYS);
+        return box;
+    }
+
+    private Pane buildForm() {
+        VBox form = new VBox(8,
+                new Label("Formular exemplar"),
+                new Label("Plantă"), plantCombo,
+                new Label("Zonă"), zoneCombo,
+                new Label("Vârstă"), ageField,
+                new Label("Înălțime cm"), heightField,
+                new Label("Stare sănătate"), healthStatusField,
+                new Label("Imagine"), imagePathField,
+                buildButtons(),
+                new Label("Previzualizare"), imageView
+        );
+        form.setPadding(new Insets(0, 0, 0, 12));
+        form.setPrefWidth(320);
+        return form;
+    }
+
+    private Pane buildButtons() {
+        return new HBox(8,
+                buildButton("Adaugă", this::addInstance),
+                buildButton("Actualizează", this::updateInstance),
+                buildButton("Șterge", this::deleteInstance),
+                buildButton("Curăță", this::clearInstanceForm)
+        );
+    }
+
+    private void configureTable() {
+        TableColumn<PlantInstance, String> plantCol = new TableColumn<>("Plantă");
+        plantCol.setCellValueFactory(data -> new javafx.beans.property.SimpleStringProperty(data.getValue().getPlant().getName()));
+
+        TableColumn<PlantInstance, String> speciesCol = new TableColumn<>("Specie");
+        speciesCol.setCellValueFactory(data -> new javafx.beans.property.SimpleStringProperty(data.getValue().getPlant().getSpecies()));
+
+        TableColumn<PlantInstance, String> zoneCol = new TableColumn<>("Zonă");
+        zoneCol.setCellValueFactory(data -> new javafx.beans.property.SimpleStringProperty(data.getValue().getZone().getName()));
+
+        TableColumn<PlantInstance, String> ageCol = new TableColumn<>("Vârstă");
+        ageCol.setCellValueFactory(data -> new javafx.beans.property.SimpleStringProperty(String.valueOf(data.getValue().getAge())));
+
+        TableColumn<PlantInstance, String> heightCol = new TableColumn<>("Înălțime cm");
+        heightCol.setCellValueFactory(data -> new javafx.beans.property.SimpleStringProperty(String.valueOf(data.getValue().getHeightCm())));
+
+        TableColumn<PlantInstance, String> healthCol = new TableColumn<>("Stare");
+        healthCol.setCellValueFactory(data -> new javafx.beans.property.SimpleStringProperty(data.getValue().getHealthStatus()));
+
+        TableColumn<PlantInstance, String> imageCol = new TableColumn<>("Imagine");
+        imageCol.setCellValueFactory(data -> new javafx.beans.property.SimpleStringProperty(data.getValue().getImagePath()));
+
+        table.getColumns().addAll(plantCol, speciesCol, zoneCol, ageCol, heightCol, healthCol, imageCol);
+        table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS);
+        table.getSelectionModel().selectedItemProperty().addListener((obs, oldValue, newValue) -> {
+            if (presenter != null) {
+                presenter.instanceSelected(newValue);
+            }
+        });
+    }
+
+    private void configurePreview() {
+        imageView.setFitWidth(260);
+        imageView.setFitHeight(180);
+        imageView.setPreserveRatio(true);
+        imagePathField.textProperty().addListener((obs, oldValue, newValue) -> {
+            if (presenter != null) {
+                presenter.previewImage(newValue);
+            }
+        });
+    }
+
+    private Button buildButton(String text, Runnable action) {
+        Button button = new Button(text);
+        button.setOnAction(event -> action.run());
+        return button;
+    }
+
+    private void addInstance() {
+        presenter.addInstance(
+                plantCombo.getValue(),
+                zoneCombo.getValue(),
+                ageField.getText(),
+                heightField.getText(),
+                healthStatusField.getText(),
+                imagePathField.getText()
+        );
+    }
+
+    private void updateInstance() {
+        if (selectedInstanceId == null) {
+            showInstanceMessage("Selectează un exemplar pentru actualizare.");
+            return;
+        }
+        presenter.updateInstance(
+                selectedInstanceId,
+                plantCombo.getValue(),
+                zoneCombo.getValue(),
+                ageField.getText(),
+                heightField.getText(),
+                healthStatusField.getText(),
+                imagePathField.getText()
+        );
+    }
+
+    private void deleteInstance() {
+        presenter.deleteInstance(table.getSelectionModel().getSelectedItem());
+    }
+
+    private void search() {
+        presenter.searchBySpecies(speciesSearchField.getText());
+    }
+
+    private void resetSearch() {
+        speciesSearchField.clear();
+        presenter.clearSearch();
+    }
+
+    private Image loadImage(String path) {
+        if (path == null || path.isBlank()) {
+            return null;
+        }
+        try {
+            return new Image(new FileInputStream(path));
+        } catch (Exception ignored) {
+            return null;
+        }
+    }
+}
+</file>
+
+<file path="src/main/java/view/MainApp.java">
+package view;
+
+import javafx.application.Application;
+import javafx.scene.Scene;
+import javafx.scene.control.Tab;
+import javafx.scene.control.TabPane;
+import javafx.stage.Stage;
+import model.BootstrapData;
+import model.DatabaseConnection;
+import model.PlantInstanceRepository;
+import model.PlantInstanceService;
+import model.PlantRepository;
+import model.PlantService;
+import model.PlantTypeRepository;
+import model.ZoneRepository;
+import presenter.InstancePresenter;
+import presenter.PlantPresenter;
+
+public class MainApp extends Application {
+    @Override
+    public void start(Stage stage) {
+        DatabaseConnection.initializeDatabase();
+        BootstrapData.seed();
+
+        PlantRepository plantRepository = new PlantRepository();
+        PlantTypeRepository plantTypeRepository = new PlantTypeRepository();
+        ZoneRepository zoneRepository = new ZoneRepository();
+        PlantInstanceRepository plantInstanceRepository = new PlantInstanceRepository();
+
+        PlantService plantService = new PlantService(plantRepository, plantTypeRepository);
+        PlantInstanceService plantInstanceService = new PlantInstanceService(plantInstanceRepository, plantRepository, zoneRepository);
+
+        PlantManagementPane plantPane = new PlantManagementPane();
+        InstanceManagementPane instancePane = new InstanceManagementPane();
+
+        PlantPresenter plantPresenter = new PlantPresenter(plantPane, plantService);
+        InstancePresenter instancePresenter = new InstancePresenter(instancePane, plantInstanceService, plantService);
+        plantPresenter.initialize();
+        instancePresenter.initialize();
+
+        TabPane tabPane = new TabPane();
+        Tab plantTab = new Tab("Administrare Plante", plantPane);
+        plantTab.setClosable(false);
+        Tab instanceTab = new Tab("Administrare Exemplare", instancePane);
+        instanceTab.setClosable(false);
+        tabPane.getTabs().addAll(plantTab, instanceTab);
+
+        Scene scene = new Scene(tabPane, 1400, 760);
+        stage.setScene(scene);
+        stage.setTitle("Botanical Garden Management System - MVP");
+        stage.show();
+    }
+
+    public static void main(String[] args) {
+        launch(args);
+    }
+}
+</file>
+
+<file path="src/main/java/view/PlantManagementPane.java">
+package view;
+
+import javafx.collections.FXCollections;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.control.*;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.*;
+import model.Plant;
+import model.PlantType;
+import presenter.PlantPresenter;
+import presenter.PlantViewContract;
+
+import java.io.FileInputStream;
+import java.util.List;
+
+public class PlantManagementPane extends BorderPane implements PlantViewContract {
+    private PlantPresenter presenter;
+
+    private final TableView<Plant> table = new TableView<>();
+    private final TextField nameField = new TextField();
+    private final TextField speciesField = new TextField();
+    private final ComboBox<PlantType> typeCombo = new ComboBox<>();
+    private final CheckBox carnivorousCheck = new CheckBox("Carnivoră");
+    private final TextArea descriptionArea = new TextArea();
+    private final TextField imagePathsField = new TextField();
+
+    private final ComboBox<PlantType> filterTypeCombo = new ComboBox<>();
+    private final TextField filterSpeciesField = new TextField();
+    private final ComboBox<String> filterCarnivorousCombo = new ComboBox<>();
+
+    private final Label messageLabel = new Label();
+    private final ImageView imageView = new ImageView();
+    private Integer selectedPlantId;
+
+    public PlantManagementPane() {
+        setPadding(new Insets(12));
+        setCenter(buildCenter());
+        setRight(buildForm());
+        setTop(buildFilters());
+        configureTable();
+        configurePreview();
+    }
+
+    @Override
+    public void setPlantPresenter(PlantPresenter presenter) {
+        this.presenter = presenter;
+    }
+
+    @Override
+    public void displayPlants(List<Plant> plants) {
+        table.setItems(FXCollections.observableArrayList(plants));
+    }
+
+    @Override
+    public void displayPlantTypes(List<PlantType> types) {
+        typeCombo.setItems(FXCollections.observableArrayList(types));
+        filterTypeCombo.setItems(FXCollections.observableArrayList(types));
+    }
+
+    @Override
+    public void showPlantMessage(String message) {
+        messageLabel.setText(message);
+    }
+
+    @Override
+    public void populatePlantForm(Plant plant) {
+        selectedPlantId = plant.getId();
+        nameField.setText(plant.getName());
+        speciesField.setText(plant.getSpecies());
+        typeCombo.setValue(plant.getType());
+        carnivorousCheck.setSelected(plant.isCarnivorous());
+        descriptionArea.setText(plant.getDescription());
+        imagePathsField.setText(plant.getImagePathsAsText());
+    }
+
+    @Override
+    public void clearPlantForm() {
+        selectedPlantId = null;
+        nameField.clear();
+        speciesField.clear();
+        typeCombo.getSelectionModel().clearSelection();
+        carnivorousCheck.setSelected(false);
+        descriptionArea.clear();
+        imagePathsField.clear();
+        table.getSelectionModel().clearSelection();
+        showPlantImagePreview("");
+    }
+
+    @Override
+    public void showPlantImagePreview(String path) {
+        imageView.setImage(loadImage(path));
+    }
+
+    private Pane buildCenter() {
+        VBox box = new VBox(10, new Label("Plante"), table, messageLabel);
+        VBox.setVgrow(table, Priority.ALWAYS);
+        return box;
+    }
+
+    private Pane buildForm() {
+        descriptionArea.setPrefRowCount(5);
+        VBox form = new VBox(8,
+                new Label("Formular plantă"),
+                new Label("Denumire"), nameField,
+                new Label("Specie"), speciesField,
+                new Label("Tip"), typeCombo,
+                carnivorousCheck,
+                new Label("Descriere"), descriptionArea,
+                new Label("Căi imagini separate prin virgulă"), imagePathsField,
+                buildFormButtons(),
+                new Label("Previzualizare"),
+                imageView
+        );
+        form.setPadding(new Insets(0, 0, 0, 12));
+        form.setPrefWidth(340);
+        return form;
+    }
+
+    private Pane buildFilters() {
+        filterCarnivorousCombo.setItems(FXCollections.observableArrayList("Toate", "Da", "Nu"));
+        filterCarnivorousCombo.setValue("Toate");
+        HBox filters = new HBox(10,
+                new Label("Filtru tip"), filterTypeCombo,
+                new Label("Filtru specie"), filterSpeciesField,
+                new Label("Carnivore"), filterCarnivorousCombo,
+                buildButton("Aplică", this::applyFilters),
+                buildButton("Reset", this::resetFilters)
+        );
+        filters.setPadding(new Insets(0, 0, 12, 0));
+        filters.setAlignment(Pos.CENTER_LEFT);
+        return filters;
+    }
+
+    private Pane buildFormButtons() {
+        HBox buttons = new HBox(8,
+                buildButton("Adaugă", this::addPlant),
+                buildButton("Actualizează", this::updatePlant),
+                buildButton("Șterge", this::deletePlant),
+                buildButton("Curăță", this::clearPlantForm)
+        );
+        return buttons;
+    }
+
+    private void configureTable() {
+        TableColumn<Plant, String> nameCol = new TableColumn<>("Denumire");
+        nameCol.setCellValueFactory(data -> new javafx.beans.property.SimpleStringProperty(data.getValue().getName()));
+
+        TableColumn<Plant, String> speciesCol = new TableColumn<>("Specie");
+        speciesCol.setCellValueFactory(data -> new javafx.beans.property.SimpleStringProperty(data.getValue().getSpecies()));
+
+        TableColumn<Plant, String> typeCol = new TableColumn<>("Tip");
+        typeCol.setCellValueFactory(data -> new javafx.beans.property.SimpleStringProperty(data.getValue().getType().getName()));
+
+        TableColumn<Plant, String> carnivorousCol = new TableColumn<>("Carnivoră");
+        carnivorousCol.setCellValueFactory(data -> new javafx.beans.property.SimpleStringProperty(data.getValue().isCarnivorous() ? "Da" : "Nu"));
+
+        TableColumn<Plant, String> imageCol = new TableColumn<>("Imagini");
+        imageCol.setCellValueFactory(data -> new javafx.beans.property.SimpleStringProperty(data.getValue().getImagePathsAsText()));
+
+        table.getColumns().addAll(nameCol, speciesCol, typeCol, carnivorousCol, imageCol);
+        table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS);
+        table.getSelectionModel().selectedItemProperty().addListener((obs, oldValue, newValue) -> {
+            if (presenter != null) {
+                presenter.plantSelected(newValue);
+            }
+        });
+    }
+
+    private void configurePreview() {
+        imageView.setFitWidth(280);
+        imageView.setFitHeight(180);
+        imageView.setPreserveRatio(true);
+        imagePathsField.textProperty().addListener((obs, oldValue, newValue) -> {
+            if (presenter != null) {
+                String firstPath = newValue == null ? "" : newValue.split(",")[0].trim();
+                presenter.previewImage(firstPath);
+            }
+        });
+    }
+
+    private Button buildButton(String text, Runnable action) {
+        Button button = new Button(text);
+        button.setOnAction(event -> action.run());
+        return button;
+    }
+
+    private void addPlant() {
+        presenter.addPlant(
+                nameField.getText(),
+                speciesField.getText(),
+                typeCombo.getValue(),
+                carnivorousCheck.isSelected(),
+                descriptionArea.getText(),
+                imagePathsField.getText()
+        );
+    }
+
+    private void updatePlant() {
+        if (selectedPlantId == null) {
+            showPlantMessage("Selectează o plantă pentru actualizare.");
+            return;
+        }
+        presenter.updatePlant(
+                selectedPlantId,
+                nameField.getText(),
+                speciesField.getText(),
+                typeCombo.getValue(),
+                carnivorousCheck.isSelected(),
+                descriptionArea.getText(),
+                imagePathsField.getText()
+        );
+    }
+
+    private void deletePlant() {
+        presenter.deletePlant(table.getSelectionModel().getSelectedItem());
+    }
+
+    private void applyFilters() {
+        PlantType type = filterTypeCombo.getValue();
+        String carnText = filterCarnivorousCombo.getValue();
+        Boolean carnivorous = null;
+        if ("Da".equals(carnText)) {
+            carnivorous = true;
+        } else if ("Nu".equals(carnText)) {
+            carnivorous = false;
+        }
+        presenter.filterPlants(type == null ? null : type.getName(), filterSpeciesField.getText(), carnivorous);
+    }
+
+    private void resetFilters() {
+        filterTypeCombo.getSelectionModel().clearSelection();
+        filterSpeciesField.clear();
+        filterCarnivorousCombo.setValue("Toate");
+        presenter.clearFilters();
+    }
+
+    private Image loadImage(String path) {
+        if (path == null || path.isBlank()) {
+            return null;
+        }
+        try {
+            return new Image(new FileInputStream(path));
+        } catch (Exception ignored) {
+            return null;
+        }
+    }
+}
+</file>
+
+</files>
