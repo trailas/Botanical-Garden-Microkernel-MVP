@@ -1,0 +1,7 @@
+id,name,species,type,carnivorous,description,images
+3,"Test1","Test1","Arbori",false,"Test1test1test1","https://cdn.pixabay.com/photo/2022/08/05/18/50/houseplant-7367379_640.jpg"
+4,"Test2","Test2","Flori",true,"Test2","https://www.enrose.ro/wp-content/uploads/2020/05/Plantă-naturală-rezistentă-Limba-Soacrei.jpg"
+6,"Test4","Test4","Flori",false,"test4","https://www.magnolia.ro/storage/app/uploads/public/681/9b1/207/thumb_211519_700_0_0_0_auto.jpg"
+1,"Nepenthes","Nepenthes rajah","Plante tropicale",true,"Plantă carnivoră cu urne mari.","https://www.magnolia.ro/storage/app/uploads/public/681/9b1/207/thumb_211519_700_0_0_0_auto.jpg"
+2,"Aloe Vera","Aloe barbadensis miller","Suculente",false,"Plantă medicinală suculentă.","samples/aloe.jpg"
+5,"test3","test3","Suculente",true,"Izabela",""

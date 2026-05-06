@@ -1,0 +1,7 @@
+id,plantName,plantSpecies,zone,age,heightCm,healthStatus,imagePath
+1,"Nepenthes","Nepenthes rajah","Colecția Carnivore",4,65.0,"Bună","samples/nepenthes-instance.jpg"
+3,"Nepenthes","Nepenthes rajah","Colecția Carnivore",10,150.0,"Bună","test1.jpg"
+4,"Test1","Test1","Colecția Carnivore",10,10.0,"buna","https://www.magnolia.ro/storage/app/uploads/public/681/9b1/207/thumb_211519_700_0_0_0_auto.jpg"
+5,"Test4","Test4","Colecția Carnivore",10,10.0,"Buna","https://www.magnolia.ro/storage/app/uploads/public/681/9b1/207/thumb_211519_700_0_0_0_auto.jpg"
+2,"Aloe Vera","Aloe barbadensis miller","Grădina de Rocă",2,32.5,"Excelentă","samples/aloe-instance.jpg"
+7,"Test1","Test1","Sera Tropicală",10,150.0,"Buna",""

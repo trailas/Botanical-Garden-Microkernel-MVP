@@ -1,0 +1,44 @@
+{
+  "plants": [
+    {
+      "id": 1,
+      "name": "Nepenthes",
+      "species": "Nepenthes rajah",
+      "typeName": "Plante tropicale",
+      "carnivorous": true,
+      "description": "Plantă carnivoră cu urne mari.",
+      "imagePaths": ["https://www.flowertime.ro/farmacia-verde/images/gallery/11-plante-de-apartament-cu-energie-pozitiva/plante_care_atrag_energia_pozitiva_de_vanzare.jpg"]
+    },
+    {
+      "id": 2,
+      "name": "Aloe Vera",
+      "species": "Aloe barbadensis miller",
+      "typeName": "Suculente",
+      "carnivorous": false,
+      "description": "Plantă medicinală suculentă.",
+      "imagePaths": ["samples/aloe.jpg"]
+    }
+  ],
+  "instances": [
+    {
+      "id": 1,
+      "plantName": "Nepenthes",
+      "plantSpecies": "Nepenthes rajah",
+      "zoneName": "Colecția Carnivore",
+      "age": 4,
+      "heightCm": 65.0,
+      "healthStatus": "Bună",
+      "imagePath": "samples/nepenthes-instance.jpg"
+    },
+    {
+      "id": 2,
+      "plantName": "Aloe Vera",
+      "plantSpecies": "Aloe barbadensis miller",
+      "zoneName": "Grădina de Rocă",
+      "age": 2,
+      "heightCm": 32.5,
+      "healthStatus": "Excelentă",
+      "imagePath": "samples/aloe-instance.jpg"
+    }
+  ]
+}

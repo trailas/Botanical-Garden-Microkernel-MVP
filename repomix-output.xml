@@ -42,98 +42,601 @@ The content is organized as follows:
 <directory_structure>
 .gitignore
 botanical_garden.db
+export-csv-plugin/pom.xml
+export-csv-plugin/src/main/java/plugin/export/CsvExportPlugin.java
+export-csv-plugin/src/main/resources/META-INF/services/contract.BotanicalPlugin
+export-json-plugin/pom.xml
+export-json-plugin/src/main/java/plugin/export/JsonExportPlugin.java
+export-json-plugin/src/main/resources/META-INF/services/contract.BotanicalPlugin
+exports/botanical-garden-export.json
+exports/instances-export.csv
+exports/plants-export.csv
+kernel-app/.idea/.gitignore
+kernel-app/.idea/compiler.xml
+kernel-app/.idea/encodings.xml
+kernel-app/.idea/jarRepositories.xml
+kernel-app/.idea/misc.xml
+kernel-app/.idea/vcs.xml
+kernel-app/botanical_garden.db
+kernel-app/pom.xml
+kernel-app/src/main/java/model/BootstrapData.java
+kernel-app/src/main/java/model/DatabaseConnection.java
+kernel-app/src/main/java/model/Plant.java
+kernel-app/src/main/java/model/PlantImage.java
+kernel-app/src/main/java/model/PlantInstance.java
+kernel-app/src/main/java/model/PlantInstanceRepository.java
+kernel-app/src/main/java/model/PlantInstanceService.java
+kernel-app/src/main/java/model/PlantRepository.java
+kernel-app/src/main/java/model/PlantService.java
+kernel-app/src/main/java/model/PlantType.java
+kernel-app/src/main/java/model/PlantTypeRepository.java
+kernel-app/src/main/java/model/Zone.java
+kernel-app/src/main/java/model/ZoneRepository.java
+kernel-app/src/main/java/presenter/DefaultBotanicalPluginContext.java
+kernel-app/src/main/java/presenter/InstancePresenter.java
+kernel-app/src/main/java/presenter/InstanceViewContract.java
+kernel-app/src/main/java/presenter/MainPresenter.java
+kernel-app/src/main/java/presenter/PlantPresenter.java
+kernel-app/src/main/java/presenter/PlantViewContract.java
+kernel-app/src/main/java/presenter/PluginLoader.java
+kernel-app/src/main/java/presenter/PluginViewItem.java
+kernel-app/src/main/java/presenter/ServicePluginLoader.java
+kernel-app/src/main/java/view/InstanceManagementPane.java
+kernel-app/src/main/java/view/MainApp.java
+kernel-app/src/main/java/view/PlantManagementPane.java
+plugin-contracts/pom.xml
+plugin-contracts/src/main/java/contract/BotanicalPlugin.java
+plugin-contracts/src/main/java/contract/BotanicalPluginContext.java
+plugin-contracts/src/main/java/contract/dto/PlantDto.java
+plugin-contracts/src/main/java/contract/dto/PlantInstanceDto.java
+plugin-contracts/src/main/java/contract/PluginCategory.java
+plugins/export-csv-plugin-1.0-SNAPSHOT.jar
+plugins/export-json-plugin-1.0-SNAPSHOT.jar
+plugins/statistics-carnivorous-plugin-1.0-SNAPSHOT.jar
+plugins/statistics-type-plugin-1.0-SNAPSHOT.jar
+plugins/statistics-zone-plugin-1.0-SNAPSHOT.jar
 pom.xml
 README.md
+run.ps1
 schema.sql
-src/main/java/model/BootstrapData.java
-src/main/java/model/DatabaseConnection.java
-src/main/java/model/Plant.java
-src/main/java/model/PlantImage.java
-src/main/java/model/PlantInstance.java
-src/main/java/model/PlantInstanceRepository.java
-src/main/java/model/PlantInstanceService.java
-src/main/java/model/PlantRepository.java
-src/main/java/model/PlantService.java
-src/main/java/model/PlantType.java
-src/main/java/model/PlantTypeRepository.java
-src/main/java/model/Zone.java
-src/main/java/model/ZoneRepository.java
-src/main/java/presenter/InstancePresenter.java
-src/main/java/presenter/InstanceViewContract.java
-src/main/java/presenter/PlantPresenter.java
-src/main/java/presenter/PlantViewContract.java
-src/main/java/view/InstanceManagementPane.java
-src/main/java/view/MainApp.java
-src/main/java/view/PlantManagementPane.java
+statistics-carnivorous-plugin/pom.xml
+statistics-carnivorous-plugin/src/main/java/plugin/statistics/CarnivorousStatisticsPlugin.java
+statistics-carnivorous-plugin/src/main/resources/META-INF/services/contract.BotanicalPlugin
+statistics-type-plugin/pom.xml
+statistics-type-plugin/src/main/java/plugin/statistics/TypeStatisticsPlugin.java
+statistics-type-plugin/src/main/resources/META-INF/services/contract.BotanicalPlugin
+statistics-zone-plugin/pom.xml
+statistics-zone-plugin/src/main/java/plugin/statistics/ZoneStatisticsPlugin.java
+statistics-zone-plugin/src/main/resources/META-INF/services/contract.BotanicalPlugin
+sync-plugins.ps1
 </directory_structure>
 
 <files>
 This section contains the contents of the repository's files.
 
-<file path=".gitignore">
-target/
-!.mvn/wrapper/maven-wrapper.jar
-!**/src/main/**/target/
-!**/src/test/**/target/
-
-### IntelliJ IDEA ###
-.idea/modules.xml
-.idea/jarRepositories.xml
-.idea/compiler.xml
-.idea/libraries/
-*.iws
-*.iml
-*.ipr
-
-### Eclipse ###
-.apt_generated
-.classpath
-.factorypath
-.project
-.settings
-.springBeans
-.sts4-cache
-
-### NetBeans ###
-/nbproject/private/
-/nbbuild/
-/dist/
-/nbdist/
-/.nb-gradle/
-build/
-!**/src/main/**/build/
-!**/src/test/**/build/
-
-### VS Code ###
-.vscode/
-
-### Mac OS ###
-.DS_Store
-</file>
-
-<file path="pom.xml">
+<file path="export-csv-plugin/pom.xml">
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>org.example</groupId>
-    <artifactId>botanical-garden-mvp</artifactId>
-    <version>1.0-SNAPSHOT</version>
-    <name>Botanical Garden MVP</name>
+    <parent>
+        <groupId>org.example</groupId>
+        <artifactId>botanical-garden-microkernel-parent</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </parent>
 
-    <properties>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <maven.compiler.source>17</maven.compiler.source>
-        <maven.compiler.target>17</maven.compiler.target>
-        <javafx.version>21.0.2</javafx.version>
-    </properties>
+    <artifactId>export-csv-plugin</artifactId>
+    <packaging>jar</packaging>
 
     <dependencies>
         <dependency>
+            <groupId>org.example</groupId>
+            <artifactId>plugin-contracts</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-controls</artifactId>
-            <version>${javafx.version}</version>
+        </dependency>
+    </dependencies>
+</project>
+</file>
+
+<file path="export-csv-plugin/src/main/java/plugin/export/CsvExportPlugin.java">
+package plugin.export;
+
+import contract.BotanicalPlugin;
+import contract.BotanicalPluginContext;
+import contract.PluginCategory;
+import contract.dto.PlantDto;
+import contract.dto.PlantInstanceDto;
+import javafx.geometry.Insets;
+import javafx.scene.Node;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
+import javafx.scene.layout.VBox;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+public class CsvExportPlugin implements BotanicalPlugin {
+    @Override
+    public String getId() {
+        return "export-csv";
+    }
+
+    @Override
+    public String getDisplayName() {
+        return "Export CSV";
+    }
+
+    @Override
+    public PluginCategory getCategory() {
+        return PluginCategory.EXPORT;
+    }
+
+    @Override
+    public int getOrder() {
+        return 10;
+    }
+
+    @Override
+    public Node createContent(BotanicalPluginContext context) {
+        TextArea outputArea = buildOutputArea();
+        Button exportButton = new Button("Genereaza fisiere CSV");
+        exportButton.setOnAction(event -> exportCsv(context, outputArea));
+
+        VBox root = new VBox(
+                10,
+                new Label("Exporta plantele si exemplarele in doua fisiere CSV separate."),
+                exportButton,
+                outputArea
+        );
+        root.setPadding(new Insets(12));
+        return root;
+    }
+
+    private void exportCsv(BotanicalPluginContext context, TextArea outputArea) {
+        try {
+            Path exportDirectory = Files.createDirectories(context.getApplicationDirectory().resolve("exports"));
+            Path plantsFile = exportDirectory.resolve("plants-export.csv");
+            Path instancesFile = exportDirectory.resolve("instances-export.csv");
+
+            Files.writeString(plantsFile, buildPlantsCsv(context));
+            Files.writeString(instancesFile, buildInstancesCsv(context));
+
+            outputArea.setText("Export CSV finalizat.\n"
+                    + plantsFile.toAbsolutePath() + "\n"
+                    + instancesFile.toAbsolutePath());
+        } catch (IOException exception) {
+            outputArea.setText("Exportul CSV a esuat: " + exception.getMessage());
+        }
+    }
+
+    private String buildPlantsCsv(BotanicalPluginContext context) {
+        StringBuilder builder = new StringBuilder();
+        builder.append("id,name,species,type,carnivorous,description,images").append(System.lineSeparator());
+
+        for (PlantDto plant : context.getPlants()) {
+            builder.append(plant.id()).append(',')
+                    .append(csv(plant.name())).append(',')
+                    .append(csv(plant.species())).append(',')
+                    .append(csv(plant.typeName())).append(',')
+                    .append(plant.carnivorous()).append(',')
+                    .append(csv(plant.description())).append(',')
+                    .append(csv(String.join(" | ", plant.imagePaths())))
+                    .append(System.lineSeparator());
+        }
+
+        return builder.toString();
+    }
+
+    private String buildInstancesCsv(BotanicalPluginContext context) {
+        StringBuilder builder = new StringBuilder();
+        builder.append("id,plantName,plantSpecies,zone,age,heightCm,healthStatus,imagePath")
+                .append(System.lineSeparator());
+
+        for (PlantInstanceDto instance : context.getPlantInstances()) {
+            builder.append(instance.id()).append(',')
+                    .append(csv(instance.plantName())).append(',')
+                    .append(csv(instance.plantSpecies())).append(',')
+                    .append(csv(instance.zoneName())).append(',')
+                    .append(instance.age()).append(',')
+                    .append(instance.heightCm()).append(',')
+                    .append(csv(instance.healthStatus())).append(',')
+                    .append(csv(instance.imagePath()))
+                    .append(System.lineSeparator());
+        }
+
+        return builder.toString();
+    }
+
+    private String csv(String value) {
+        String escaped = value == null ? "" : value.replace("\"", "\"\"");
+        return "\"" + escaped + "\"";
+    }
+
+    private TextArea buildOutputArea() {
+        TextArea outputArea = new TextArea();
+        outputArea.setEditable(false);
+        outputArea.setWrapText(true);
+        outputArea.setPrefRowCount(12);
+        return outputArea;
+    }
+}
+</file>
+
+<file path="export-csv-plugin/src/main/resources/META-INF/services/contract.BotanicalPlugin">
+plugin.export.CsvExportPlugin
+</file>
+
+<file path="export-json-plugin/pom.xml">
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.example</groupId>
+        <artifactId>botanical-garden-microkernel-parent</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>export-json-plugin</artifactId>
+    <packaging>jar</packaging>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.example</groupId>
+            <artifactId>plugin-contracts</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-controls</artifactId>
+        </dependency>
+    </dependencies>
+</project>
+</file>
+
+<file path="export-json-plugin/src/main/java/plugin/export/JsonExportPlugin.java">
+package plugin.export;
+
+import contract.BotanicalPlugin;
+import contract.BotanicalPluginContext;
+import contract.PluginCategory;
+import contract.dto.PlantDto;
+import contract.dto.PlantInstanceDto;
+import javafx.geometry.Insets;
+import javafx.scene.Node;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
+import javafx.scene.layout.VBox;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Iterator;
+
+public class JsonExportPlugin implements BotanicalPlugin {
+    @Override
+    public String getId() {
+        return "export-json";
+    }
+
+    @Override
+    public String getDisplayName() {
+        return "Export JSON";
+    }
+
+    @Override
+    public PluginCategory getCategory() {
+        return PluginCategory.EXPORT;
+    }
+
+    @Override
+    public int getOrder() {
+        return 20;
+    }
+
+    @Override
+    public Node createContent(BotanicalPluginContext context) {
+        TextArea outputArea = buildOutputArea();
+        Button exportButton = new Button("Genereaza fisier JSON");
+        exportButton.setOnAction(event -> exportJson(context, outputArea));
+
+        VBox root = new VBox(
+                10,
+                new Label("Exporta un snapshot complet al aplicatiei in format JSON."),
+                exportButton,
+                outputArea
+        );
+        root.setPadding(new Insets(12));
+        return root;
+    }
+
+    private void exportJson(BotanicalPluginContext context, TextArea outputArea) {
+        try {
+            Path exportDirectory = Files.createDirectories(context.getApplicationDirectory().resolve("exports"));
+            Path jsonFile = exportDirectory.resolve("botanical-garden-export.json");
+            Files.writeString(jsonFile, buildJson(context));
+            outputArea.setText("Export JSON finalizat.\n" + jsonFile.toAbsolutePath());
+        } catch (IOException exception) {
+            outputArea.setText("Exportul JSON a esuat: " + exception.getMessage());
+        }
+    }
+
+    private String buildJson(BotanicalPluginContext context) {
+        StringBuilder builder = new StringBuilder();
+        builder.append("{\n");
+        builder.append("  \"plants\": [\n");
+        appendPlants(builder, context);
+        builder.append("  ],\n");
+        builder.append("  \"instances\": [\n");
+        appendInstances(builder, context);
+        builder.append("  ]\n");
+        builder.append("}\n");
+        return builder.toString();
+    }
+
+    private void appendPlants(StringBuilder builder, BotanicalPluginContext context) {
+        Iterator<PlantDto> iterator = context.getPlants().iterator();
+        while (iterator.hasNext()) {
+            PlantDto plant = iterator.next();
+            builder.append("    {\n");
+            builder.append("      \"id\": ").append(plant.id()).append(",\n");
+            builder.append("      \"name\": ").append(json(plant.name())).append(",\n");
+            builder.append("      \"species\": ").append(json(plant.species())).append(",\n");
+            builder.append("      \"typeName\": ").append(json(plant.typeName())).append(",\n");
+            builder.append("      \"carnivorous\": ").append(plant.carnivorous()).append(",\n");
+            builder.append("      \"description\": ").append(json(plant.description())).append(",\n");
+            builder.append("      \"imagePaths\": [");
+
+            for (int index = 0; index < plant.imagePaths().size(); index++) {
+                if (index > 0) {
+                    builder.append(", ");
+                }
+                builder.append(json(plant.imagePaths().get(index)));
+            }
+
+            builder.append("]\n");
+            builder.append("    }");
+            if (iterator.hasNext()) {
+                builder.append(',');
+            }
+            builder.append('\n');
+        }
+    }
+
+    private void appendInstances(StringBuilder builder, BotanicalPluginContext context) {
+        Iterator<PlantInstanceDto> iterator = context.getPlantInstances().iterator();
+        while (iterator.hasNext()) {
+            PlantInstanceDto instance = iterator.next();
+            builder.append("    {\n");
+            builder.append("      \"id\": ").append(instance.id()).append(",\n");
+            builder.append("      \"plantName\": ").append(json(instance.plantName())).append(",\n");
+            builder.append("      \"plantSpecies\": ").append(json(instance.plantSpecies())).append(",\n");
+            builder.append("      \"zoneName\": ").append(json(instance.zoneName())).append(",\n");
+            builder.append("      \"age\": ").append(instance.age()).append(",\n");
+            builder.append("      \"heightCm\": ").append(instance.heightCm()).append(",\n");
+            builder.append("      \"healthStatus\": ").append(json(instance.healthStatus())).append(",\n");
+            builder.append("      \"imagePath\": ").append(json(instance.imagePath())).append('\n');
+            builder.append("    }");
+            if (iterator.hasNext()) {
+                builder.append(',');
+            }
+            builder.append('\n');
+        }
+    }
+
+    private String json(String value) {
+        String escaped = value == null ? "" : value
+                .replace("\\", "\\\\")
+                .replace("\"", "\\\"");
+        return "\"" + escaped + "\"";
+    }
+
+    private TextArea buildOutputArea() {
+        TextArea outputArea = new TextArea();
+        outputArea.setEditable(false);
+        outputArea.setWrapText(true);
+        outputArea.setPrefRowCount(12);
+        return outputArea;
+    }
+}
+</file>
+
+<file path="export-json-plugin/src/main/resources/META-INF/services/contract.BotanicalPlugin">
+plugin.export.JsonExportPlugin
+</file>
+
+<file path="exports/botanical-garden-export.json">
+{
+  "plants": [
+    {
+      "id": 1,
+      "name": "Nepenthes",
+      "species": "Nepenthes rajah",
+      "typeName": "Plante tropicale",
+      "carnivorous": true,
+      "description": "Plantă carnivoră cu urne mari.",
+      "imagePaths": ["https://www.flowertime.ro/farmacia-verde/images/gallery/11-plante-de-apartament-cu-energie-pozitiva/plante_care_atrag_energia_pozitiva_de_vanzare.jpg"]
+    },
+    {
+      "id": 2,
+      "name": "Aloe Vera",
+      "species": "Aloe barbadensis miller",
+      "typeName": "Suculente",
+      "carnivorous": false,
+      "description": "Plantă medicinală suculentă.",
+      "imagePaths": ["samples/aloe.jpg"]
+    }
+  ],
+  "instances": [
+    {
+      "id": 1,
+      "plantName": "Nepenthes",
+      "plantSpecies": "Nepenthes rajah",
+      "zoneName": "Colecția Carnivore",
+      "age": 4,
+      "heightCm": 65.0,
+      "healthStatus": "Bună",
+      "imagePath": "samples/nepenthes-instance.jpg"
+    },
+    {
+      "id": 2,
+      "plantName": "Aloe Vera",
+      "plantSpecies": "Aloe barbadensis miller",
+      "zoneName": "Grădina de Rocă",
+      "age": 2,
+      "heightCm": 32.5,
+      "healthStatus": "Excelentă",
+      "imagePath": "samples/aloe-instance.jpg"
+    }
+  ]
+}
+</file>
+
+<file path="exports/instances-export.csv">
+id,plantName,plantSpecies,zone,age,heightCm,healthStatus,imagePath
+1,"Nepenthes","Nepenthes rajah","Colecția Carnivore",4,65.0,"Bună","samples/nepenthes-instance.jpg"
+3,"Nepenthes","Nepenthes rajah","Colecția Carnivore",10,150.0,"Bună","test1.jpg"
+4,"Test1","Test1","Colecția Carnivore",10,10.0,"buna","https://www.magnolia.ro/storage/app/uploads/public/681/9b1/207/thumb_211519_700_0_0_0_auto.jpg"
+5,"Test4","Test4","Colecția Carnivore",10,10.0,"Buna","https://www.magnolia.ro/storage/app/uploads/public/681/9b1/207/thumb_211519_700_0_0_0_auto.jpg"
+2,"Aloe Vera","Aloe barbadensis miller","Grădina de Rocă",2,32.5,"Excelentă","samples/aloe-instance.jpg"
+</file>
+
+<file path="exports/plants-export.csv">
+id,name,species,type,carnivorous,description,images
+3,"Test1","Test1","Arbori",false,"Test1test1test1","https://cdn.pixabay.com/photo/2022/08/05/18/50/houseplant-7367379_640.jpg"
+4,"Test2","Test2","Flori",true,"Test2","https://www.enrose.ro/wp-content/uploads/2020/05/Plantă-naturală-rezistentă-Limba-Soacrei.jpg"
+6,"Test4","Test4","Flori",false,"test4","https://www.magnolia.ro/storage/app/uploads/public/681/9b1/207/thumb_211519_700_0_0_0_auto.jpg"
+1,"Nepenthes","Nepenthes rajah","Plante tropicale",true,"Plantă carnivoră cu urne mari.","https://www.magnolia.ro/storage/app/uploads/public/681/9b1/207/thumb_211519_700_0_0_0_auto.jpg"
+2,"Aloe Vera","Aloe barbadensis miller","Suculente",false,"Plantă medicinală suculentă.","samples/aloe.jpg"
+5,"test3","test3","Suculente",true,"Izabela",""
+</file>
+
+<file path="kernel-app/.idea/.gitignore">
+# Default ignored files
+/shelf/
+/workspace.xml
+# Editor-based HTTP Client requests
+/httpRequests/
+# Datasource local storage ignored files
+/dataSources/
+/dataSources.local.xml
+</file>
+
+<file path="kernel-app/.idea/compiler.xml">
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="kernel-app" />
+      </profile>
+    </annotationProcessing>
+  </component>
+</project>
+</file>
+
+<file path="kernel-app/.idea/encodings.xml">
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="Encoding">
+    <file url="file://$PROJECT_DIR$/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/src/main/resources" charset="UTF-8" />
+  </component>
+</project>
+</file>
+
+<file path="kernel-app/.idea/jarRepositories.xml">
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="RemoteRepositoriesConfiguration">
+    <remote-repository>
+      <option name="id" value="central" />
+      <option name="name" value="Central Repository" />
+      <option name="url" value="https://repo.maven.apache.org/maven2" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="central" />
+      <option name="name" value="Maven Central repository" />
+      <option name="url" value="https://repo1.maven.org/maven2" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="jboss.community" />
+      <option name="name" value="JBoss Community repository" />
+      <option name="url" value="https://repository.jboss.org/nexus/content/repositories/public/" />
+    </remote-repository>
+  </component>
+</project>
+</file>
+
+<file path="kernel-app/.idea/misc.xml">
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ExternalStorageConfigurationManager" enabled="true" />
+  <component name="MavenProjectsManager">
+    <option name="originalFiles">
+      <list>
+        <option value="$PROJECT_DIR$/pom.xml" />
+      </list>
+    </option>
+  </component>
+  <component name="ProjectRootManager" version="2" languageLevel="JDK_23" default="true" project-jdk-name="openjdk-23" project-jdk-type="JavaSDK" />
+</project>
+</file>
+
+<file path="kernel-app/.idea/vcs.xml">
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="VcsDirectoryMappings">
+    <mapping directory="$PROJECT_DIR$/.." vcs="Git" />
+  </component>
+</project>
+</file>
+
+<file path="kernel-app/pom.xml">
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.example</groupId>
+        <artifactId>botanical-garden-microkernel-parent</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>kernel-app</artifactId>
+    <name>Kernel App - Tema 3</name>
+    <packaging>jar</packaging>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.example</groupId>
+            <artifactId>plugin-contracts</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-controls</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-fxml</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-graphics</artifactId>
         </dependency>
         <dependency>
             <groupId>org.xerial</groupId>
@@ -147,10 +650,6 @@ build/
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.11.0</version>
-                <configuration>
-                    <release>17</release>
-                </configuration>
             </plugin>
             <plugin>
                 <groupId>org.openjfx</groupId>
@@ -165,88 +664,7 @@ build/
 </project>
 </file>
 
-<file path="README.md">
-# Botanical Garden Management System - JavaFX + MVP
-
-## Arhitectură
-Proiectul respectă modelul **MVP** și folosește exact trei pachete Java:
-- `model`
-- `view`
-- `presenter`
-
-## Funcționalități implementate
-- adăugare, actualizare, ștergere plante
-- listare plante sortate după tip și specie
-- filtrare plante după tip, specie și caracter carnivor
-- încărcare și afișare căi imagini pentru plante
-- adăugare, actualizare, ștergere exemplare
-- listare exemplare cu zonă și imagine
-- căutare exemplare după specie
-- persistență într-o bază de date relațională SQLite
-
-## Tehnologii
-- Java 17
-- JavaFX
-- SQLite JDBC
-- Maven
-
-## Rulare
-```bash
-mvn javafx:run
-```
-
-## Observații
-- La prima rulare se creează automat baza de date `botanical_garden.db`.
-- Se inserează și date demo minime pentru plant types, zones, plants și instances.
-- Câmpurile pentru imagini acceptă căi locale. Pentru mai multe imagini la plantă se folosesc valori separate prin virgulă.
-</file>
-
-<file path="schema.sql">
-PRAGMA foreign_keys = ON;
-
-CREATE TABLE plant_type (
-    type_id INTEGER PRIMARY KEY AUTOINCREMENT,
-    type_name VARCHAR(100) NOT NULL UNIQUE
-);
-
-CREATE TABLE zone (
-    zone_id INTEGER PRIMARY KEY AUTOINCREMENT,
-    zone_name VARCHAR(100) NOT NULL UNIQUE,
-    description TEXT
-);
-
-CREATE TABLE plant (
-    plant_id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name VARCHAR(150) NOT NULL,
-    species VARCHAR(150) NOT NULL,
-    type_id INTEGER NOT NULL,
-    is_carnivorous BOOLEAN NOT NULL,
-    description TEXT,
-    UNIQUE(name, species),
-    FOREIGN KEY (type_id) REFERENCES plant_type(type_id)
-);
-
-CREATE TABLE plant_image (
-    image_id INTEGER PRIMARY KEY AUTOINCREMENT,
-    plant_id INTEGER NOT NULL,
-    image_path VARCHAR(500) NOT NULL,
-    FOREIGN KEY (plant_id) REFERENCES plant(plant_id) ON DELETE CASCADE
-);
-
-CREATE TABLE plant_instance (
-    instance_id INTEGER PRIMARY KEY AUTOINCREMENT,
-    plant_id INTEGER NOT NULL,
-    zone_id INTEGER NOT NULL,
-    age INTEGER NOT NULL,
-    height_cm FLOAT NOT NULL,
-    health_status VARCHAR(100) NOT NULL,
-    image_path VARCHAR(500),
-    FOREIGN KEY (plant_id) REFERENCES plant(plant_id) ON DELETE CASCADE,
-    FOREIGN KEY (zone_id) REFERENCES zone(zone_id)
-);
-</file>
-
-<file path="src/main/java/model/BootstrapData.java">
+<file path="kernel-app/src/main/java/model/BootstrapData.java">
 package model;
 
 import java.util.List;
@@ -294,7 +712,7 @@ public final class BootstrapData {
 }
 </file>
 
-<file path="src/main/java/model/DatabaseConnection.java">
+<file path="kernel-app/src/main/java/model/DatabaseConnection.java">
 package model;
 
 import java.nio.file.Path;
@@ -376,7 +794,7 @@ public final class DatabaseConnection {
 }
 </file>
 
-<file path="src/main/java/model/Plant.java">
+<file path="kernel-app/src/main/java/model/Plant.java">
 package model;
 
 import java.util.ArrayList;
@@ -499,7 +917,7 @@ public class Plant {
 }
 </file>
 
-<file path="src/main/java/model/PlantImage.java">
+<file path="kernel-app/src/main/java/model/PlantImage.java">
 package model;
 
 public class PlantImage {
@@ -547,7 +965,7 @@ public class PlantImage {
 }
 </file>
 
-<file path="src/main/java/model/PlantInstance.java">
+<file path="kernel-app/src/main/java/model/PlantInstance.java">
 package model;
 
 public class PlantInstance {
@@ -639,7 +1057,7 @@ public class PlantInstance {
 }
 </file>
 
-<file path="src/main/java/model/PlantInstanceRepository.java">
+<file path="kernel-app/src/main/java/model/PlantInstanceRepository.java">
 package model;
 
 import java.sql.Connection;
@@ -787,7 +1205,7 @@ public class PlantInstanceRepository {
 }
 </file>
 
-<file path="src/main/java/model/PlantInstanceService.java">
+<file path="kernel-app/src/main/java/model/PlantInstanceService.java">
 package model;
 
 import java.util.List;
@@ -866,7 +1284,7 @@ public class PlantInstanceService {
 }
 </file>
 
-<file path="src/main/java/model/PlantRepository.java">
+<file path="kernel-app/src/main/java/model/PlantRepository.java">
 package model;
 
 import java.sql.Connection;
@@ -1128,7 +1546,7 @@ public class PlantRepository {
 }
 </file>
 
-<file path="src/main/java/model/PlantService.java">
+<file path="kernel-app/src/main/java/model/PlantService.java">
 package model;
 
 import java.util.ArrayList;
@@ -1215,7 +1633,7 @@ public class PlantService {
 }
 </file>
 
-<file path="src/main/java/model/PlantType.java">
+<file path="kernel-app/src/main/java/model/PlantType.java">
 package model;
 
 public class PlantType {
@@ -1276,7 +1694,7 @@ public class PlantType {
 }
 </file>
 
-<file path="src/main/java/model/PlantTypeRepository.java">
+<file path="kernel-app/src/main/java/model/PlantTypeRepository.java">
 package model;
 
 import java.sql.Connection;
@@ -1341,7 +1759,7 @@ public class PlantTypeRepository {
 }
 </file>
 
-<file path="src/main/java/model/Zone.java">
+<file path="kernel-app/src/main/java/model/Zone.java">
 package model;
 
 public class Zone {
@@ -1413,7 +1831,7 @@ public class Zone {
 }
 </file>
 
-<file path="src/main/java/model/ZoneRepository.java">
+<file path="kernel-app/src/main/java/model/ZoneRepository.java">
 package model;
 
 import java.sql.Connection;
@@ -1479,7 +1897,88 @@ public class ZoneRepository {
 }
 </file>
 
-<file path="src/main/java/presenter/InstancePresenter.java">
+<file path="kernel-app/src/main/java/presenter/DefaultBotanicalPluginContext.java">
+package presenter;
+
+import contract.BotanicalPluginContext;
+import contract.dto.PlantDto;
+import contract.dto.PlantInstanceDto;
+import model.Plant;
+import model.PlantImage;
+import model.PlantInstance;
+import model.PlantInstanceService;
+import model.PlantService;
+
+import java.nio.file.Path;
+import java.util.List;
+
+public class DefaultBotanicalPluginContext implements BotanicalPluginContext {
+    private final PlantService plantService;
+    private final PlantInstanceService plantInstanceService;
+    private final Path applicationDirectory;
+
+    public DefaultBotanicalPluginContext(PlantService plantService,
+                                         PlantInstanceService plantInstanceService,
+                                         Path applicationDirectory) {
+        this.plantService = plantService;
+        this.plantInstanceService = plantInstanceService;
+        this.applicationDirectory = applicationDirectory;
+    }
+
+    @Override
+    public List<PlantDto> getPlants() {
+        return plantService.getAllPlants().stream()
+                .map(this::toPlantDto)
+                .toList();
+    }
+
+    @Override
+    public List<PlantInstanceDto> getPlantInstances() {
+        return plantInstanceService.getAllInstances().stream()
+                .map(this::toPlantInstanceDto)
+                .toList();
+    }
+
+    @Override
+    public Path getApplicationDirectory() {
+        return applicationDirectory;
+    }
+
+    private PlantDto toPlantDto(Plant plant) {
+        return new PlantDto(
+                plant.getId(),
+                safe(plant.getName()),
+                safe(plant.getSpecies()),
+                plant.getType() == null ? "" : safe(plant.getType().getName()),
+                plant.isCarnivorous(),
+                safe(plant.getDescription()),
+                plant.getImages().stream()
+                        .map(PlantImage::getPath)
+                        .map(this::safe)
+                        .toList()
+        );
+    }
+
+    private PlantInstanceDto toPlantInstanceDto(PlantInstance instance) {
+        return new PlantInstanceDto(
+                instance.getId(),
+                instance.getPlant() == null ? "" : safe(instance.getPlant().getName()),
+                instance.getPlant() == null ? "" : safe(instance.getPlant().getSpecies()),
+                instance.getZone() == null ? "" : safe(instance.getZone().getName()),
+                instance.getAge(),
+                instance.getHeightCm(),
+                safe(instance.getHealthStatus()),
+                safe(instance.getImagePath())
+        );
+    }
+
+    private String safe(String value) {
+        return value == null ? "" : value;
+    }
+}
+</file>
+
+<file path="kernel-app/src/main/java/presenter/InstancePresenter.java">
 package presenter;
 
 import model.Plant;
@@ -1488,7 +1987,10 @@ import model.PlantInstanceService;
 import model.PlantService;
 import model.Zone;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class InstancePresenter {
     private final InstanceViewContract view;
@@ -1508,18 +2010,31 @@ public class InstancePresenter {
     }
 
     public void loadPlantsAndZones() {
-        view.displayPlantsForInstances(plantService.getAllPlants());
-        view.displayZones(instanceService.getZones());
+        List<String> plantOptions = new ArrayList<>();
+        for (Plant plant : plantService.getAllPlants()) {
+            plantOptions.add(toPlantOption(plant));
+        }
+
+        List<String> zoneOptions = new ArrayList<>();
+        for (Zone zone : instanceService.getZones()) {
+            zoneOptions.add(zone.getName());
+        }
+
+        view.displayPlantsForInstances(plantOptions);
+        view.displayZones(zoneOptions);
     }
 
     public void loadInstances() {
-        view.displayInstances(instanceService.getAllInstances());
+        view.displayInstances(toInstanceRows(instanceService.getAllInstances()));
     }
 
-    public void addInstance(Plant plant, Zone zone, String ageText, String heightText, String healthStatus, String imagePath) {
+    public void addInstance(String plantDisplay, String zoneName, String ageText, String heightText, String healthStatus, String imagePath) {
         try {
+            Plant plant = findPlantByDisplay(plantDisplay);
+            Zone zone = findZoneByName(zoneName);
             int age = parseAge(ageText);
             double height = parseHeight(heightText);
+
             instanceService.addInstance(plant, zone, age, height, healthStatus, imagePath);
             view.showInstanceMessage("Exemplarul a fost adăugat.");
             view.clearInstanceForm();
@@ -1529,10 +2044,14 @@ public class InstancePresenter {
         }
     }
 
-    public void updateInstance(int id, Plant plant, Zone zone, String ageText, String heightText, String healthStatus, String imagePath) {
+    public void updateInstance(String idText, String plantDisplay, String zoneName, String ageText, String heightText, String healthStatus, String imagePath) {
         try {
+            int id = parseId(idText, "Exemplarul selectat este invalid.");
+            Plant plant = findPlantByDisplay(plantDisplay);
+            Zone zone = findZoneByName(zoneName);
             int age = parseAge(ageText);
             double height = parseHeight(heightText);
+
             instanceService.updateInstance(id, plant, zone, age, height, healthStatus, imagePath);
             view.showInstanceMessage("Exemplarul a fost actualizat.");
             view.clearInstanceForm();
@@ -1542,13 +2061,14 @@ public class InstancePresenter {
         }
     }
 
-    public void deleteInstance(PlantInstance instance) {
-        if (instance == null) {
+    public void deleteInstance(String idText) {
+        if (idText == null || idText.isBlank()) {
             view.showInstanceMessage("Selectează un exemplar.");
             return;
         }
         try {
-            instanceService.deleteInstance(instance.getId());
+            int id = parseId(idText, "Exemplarul selectat este invalid.");
+            instanceService.deleteInstance(id);
             view.showInstanceMessage("Exemplarul a fost șters.");
             view.clearInstanceForm();
             loadInstances();
@@ -1560,7 +2080,7 @@ public class InstancePresenter {
     public void searchBySpecies(String species) {
         try {
             List<PlantInstance> result = instanceService.searchBySpecies(species);
-            view.displayInstances(result);
+            view.displayInstances(toInstanceRows(result));
             view.showInstanceMessage(result.isEmpty() ? "Nu există exemplare pentru specia dată." : "Căutarea a fost executată.");
         } catch (IllegalArgumentException exception) {
             view.showInstanceMessage(exception.getMessage());
@@ -1572,17 +2092,73 @@ public class InstancePresenter {
         view.showInstanceMessage("Lista completă a exemplarelor a fost reîncărcată.");
     }
 
-    public void instanceSelected(PlantInstance instance) {
-        if (instance == null) {
+    public void instanceSelected(Map<String, String> instanceRow) {
+        if (instanceRow == null) {
             view.clearInstanceForm();
             return;
         }
-        view.populateInstanceForm(instance);
-        view.showInstanceImagePreview(instance.getImagePath());
+        view.populateInstanceForm(instanceRow);
+        view.showInstanceImagePreview(instanceRow.getOrDefault("image", ""));
     }
 
     public void previewImage(String path) {
-        view.showInstanceImagePreview(path);
+        view.showInstanceImagePreview(path == null ? "" : path.trim());
+    }
+
+    private List<Map<String, String>> toInstanceRows(List<PlantInstance> instances) {
+        List<Map<String, String>> rows = new ArrayList<>();
+        for (PlantInstance instance : instances) {
+            Map<String, String> row = new HashMap<>();
+            row.put("id", String.valueOf(instance.getId()));
+            row.put("plant", toPlantOption(instance.getPlant()));
+            row.put("species", instance.getPlant() == null ? "" : safe(instance.getPlant().getSpecies()));
+            row.put("zone", instance.getZone() == null ? "" : safe(instance.getZone().getName()));
+            row.put("age", String.valueOf(instance.getAge()));
+            row.put("height", String.valueOf(instance.getHeightCm()));
+            row.put("healthStatus", safe(instance.getHealthStatus()));
+            row.put("image", safe(instance.getImagePath()));
+            rows.add(row);
+        }
+        return rows;
+    }
+
+    private String toPlantOption(Plant plant) {
+        if (plant == null) {
+            return "";
+        }
+        return safe(plant.getName()) + " | " + safe(plant.getSpecies());
+    }
+
+    private Plant findPlantByDisplay(String plantDisplay) {
+        if (plantDisplay == null || plantDisplay.isBlank()) {
+            throw new IllegalArgumentException("Planta selectată este invalidă.");
+        }
+        for (Plant plant : plantService.getAllPlants()) {
+            if (toPlantOption(plant).equals(plantDisplay)) {
+                return plant;
+            }
+        }
+        throw new IllegalArgumentException("Planta selectată este invalidă.");
+    }
+
+    private Zone findZoneByName(String zoneName) {
+        if (zoneName == null || zoneName.isBlank()) {
+            throw new IllegalArgumentException("Zona selectată este invalidă.");
+        }
+        for (Zone zone : instanceService.getZones()) {
+            if (zone.getName().equals(zoneName)) {
+                return zone;
+            }
+        }
+        throw new IllegalArgumentException("Zona selectată este invalidă.");
+    }
+
+    private int parseId(String idText, String message) {
+        try {
+            return Integer.parseInt(idText.trim());
+        } catch (Exception exception) {
+            throw new IllegalArgumentException(message);
+        }
     }
 
     private int parseAge(String ageText) {
@@ -1600,46 +2176,129 @@ public class InstancePresenter {
             throw new IllegalArgumentException("Înălțimea trebuie să fie număr.");
         }
     }
+
+    private String safe(String value) {
+        return value == null ? "" : value;
+    }
 }
 </file>
 
-<file path="src/main/java/presenter/InstanceViewContract.java">
+<file path="kernel-app/src/main/java/presenter/InstanceViewContract.java">
 package presenter;
 
-import model.Plant;
-import model.PlantInstance;
-import model.Zone;
-
 import java.util.List;
+import java.util.Map;
 
 public interface InstanceViewContract {
     void setInstancePresenter(InstancePresenter presenter);
-    void displayInstances(List<PlantInstance> instances);
-    void displayPlantsForInstances(List<Plant> plants);
-    void displayZones(List<Zone> zones);
+    void displayInstances(List<Map<String, String>> instances);
+    void displayPlantsForInstances(List<String> plants);
+    void displayZones(List<String> zones);
     void showInstanceMessage(String message);
-    void populateInstanceForm(PlantInstance instance);
+    void populateInstanceForm(Map<String, String> instanceData);
     void clearInstanceForm();
     void showInstanceImagePreview(String path);
 }
 </file>
 
-<file path="src/main/java/presenter/PlantPresenter.java">
+<file path="kernel-app/src/main/java/presenter/MainPresenter.java">
+package presenter;
+
+import contract.BotanicalPlugin;
+import contract.BotanicalPluginContext;
+import contract.PluginCategory;
+
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+
+public class MainPresenter {
+    private final PluginLoader pluginLoader;
+    private final BotanicalPluginContext context;
+    private final Path pluginsDirectory;
+    private final List<BotanicalPlugin> exportPlugins = new ArrayList<>();
+    private final List<BotanicalPlugin> statisticPlugins = new ArrayList<>();
+    private String statusMessage = "";
+
+    public MainPresenter(PluginLoader pluginLoader,
+                         BotanicalPluginContext context,
+                         Path pluginsDirectory) {
+        this.pluginLoader = pluginLoader;
+        this.context = context;
+        this.pluginsDirectory = pluginsDirectory;
+    }
+
+    public List<PluginViewItem> loadPluginTabs() {
+        try {
+            identifyPlugins();
+
+            List<PluginViewItem> pluginViews = new ArrayList<>();
+            pluginViews.addAll(toPluginViewItems(exportPlugins));
+            pluginViews.addAll(toPluginViewItems(statisticPlugins));
+            statusMessage = buildStatusMessage();
+            return pluginViews;
+        } catch (RuntimeException exception) {
+            statusMessage = exception.getMessage();
+            return List.of();
+        }
+    }
+
+    public String getStatusMessage() {
+        return statusMessage;
+    }
+
+    private void identifyPlugins() {
+        exportPlugins.clear();
+        statisticPlugins.clear();
+
+        for (BotanicalPlugin plugin : pluginLoader.loadPlugins(pluginsDirectory)) {
+            if (plugin.getCategory() == PluginCategory.EXPORT) {
+                exportPlugins.add(plugin);
+            } else if (plugin.getCategory() == PluginCategory.STATISTICS) {
+                statisticPlugins.add(plugin);
+            }
+        }
+    }
+
+    private List<PluginViewItem> toPluginViewItems(List<BotanicalPlugin> plugins) {
+        List<PluginViewItem> pluginViews = new ArrayList<>();
+        for (BotanicalPlugin plugin : plugins) {
+            pluginViews.add(new PluginViewItem(plugin.getDisplayName(), plugin.createContent(context)));
+        }
+        return pluginViews;
+    }
+
+    private String buildStatusMessage() {
+        if (exportPlugins.isEmpty() && statisticPlugins.isEmpty()) {
+            return "Nu a fost gasit niciun plug-in in folderul: " + pluginsDirectory.toAbsolutePath();
+        }
+        return "Plug-inuri incarcate: export=" + exportPlugins.size()
+                + ", statistici=" + statisticPlugins.size();
+    }
+}
+</file>
+
+<file path="kernel-app/src/main/java/presenter/PlantPresenter.java">
 package presenter;
 
 import model.Plant;
 import model.PlantService;
 import model.PlantType;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class PlantPresenter {
     private final PlantViewContract view;
     private final PlantService plantService;
+    private final Runnable plantsChangedNotifier;
 
-    public PlantPresenter(PlantViewContract view, PlantService plantService) {
+    public PlantPresenter(PlantViewContract view, PlantService plantService, Runnable plantsChangedNotifier) {
         this.view = view;
         this.plantService = plantService;
+        this.plantsChangedNotifier = plantsChangedNotifier;
         this.view.setPlantPresenter(this);
     }
 
@@ -1649,54 +2308,66 @@ public class PlantPresenter {
     }
 
     public void loadPlants() {
-        view.displayPlants(plantService.getAllPlants());
+        view.displayPlants(toPlantRows(plantService.getAllPlants()));
     }
 
     public void loadPlantTypes() {
-        view.displayPlantTypes(plantService.getPlantTypes());
+        List<String> typeNames = new ArrayList<>();
+        for (PlantType type : plantService.getPlantTypes()) {
+            typeNames.add(type.getName());
+        }
+        view.displayPlantTypes(typeNames);
     }
 
-    public void addPlant(String name, String species, PlantType type, boolean carnivorous, String description, String imagePaths) {
+    public void addPlant(String name, String species, String typeName, boolean carnivorous, String description, String imagePaths) {
         try {
+            PlantType type = findPlantTypeByName(typeName);
             plantService.addPlant(name, species, type, carnivorous, description, imagePaths);
-            view.showPlantMessage("Planta a fost adăugată.");
+            view.showPlantMessage("Planta a fost adaugata.");
             view.clearPlantForm();
             loadPlants();
+            notifyPlantsChanged();
         } catch (IllegalArgumentException exception) {
             view.showPlantMessage(exception.getMessage());
         }
     }
 
-    public void updatePlant(int id, String name, String species, PlantType type, boolean carnivorous, String description, String imagePaths) {
+    public void updatePlant(String idText, String name, String species, String typeName, boolean carnivorous, String description, String imagePaths) {
         try {
+            int id = parseId(idText, "Planta selectata este invalida.");
+            PlantType type = findPlantTypeByName(typeName);
             plantService.updatePlant(id, name, species, type, carnivorous, description, imagePaths);
-            view.showPlantMessage("Planta a fost actualizată.");
+            view.showPlantMessage("Planta a fost actualizata.");
             view.clearPlantForm();
             loadPlants();
+            notifyPlantsChanged();
         } catch (IllegalArgumentException exception) {
             view.showPlantMessage(exception.getMessage());
         }
     }
 
-    public void deletePlant(Plant plant) {
-        if (plant == null) {
-            view.showPlantMessage("Selectează o plantă.");
+    public void deletePlant(String idText) {
+        if (idText == null || idText.isBlank()) {
+            view.showPlantMessage("Selecteaza o planta.");
             return;
         }
         try {
-            plantService.deletePlant(plant.getId());
-            view.showPlantMessage("Planta a fost ștearsă.");
+            int id = parseId(idText, "Planta selectata este invalida.");
+            plantService.deletePlant(id);
+            view.showPlantMessage("Planta a fost stearsa.");
             view.clearPlantForm();
             loadPlants();
+            notifyPlantsChanged();
         } catch (IllegalArgumentException exception) {
             view.showPlantMessage(exception.getMessage());
         }
     }
 
     public void filterPlants(String typeName, String species, Boolean carnivorous) {
-        List<Plant> result = plantService.filterPlants(typeName, species, carnivorous);
-        view.displayPlants(result);
-        view.showPlantMessage(result.isEmpty() ? "Nu există plante pentru filtrul selectat." : "Filtrarea a fost aplicată.");
+        String safeType = (typeName == null || typeName.isBlank()) ? null : typeName;
+        List<Plant> result = plantService.filterPlants(safeType, species, carnivorous);
+        view.displayPlants(toPlantRows(result));
+        view.showPlantMessage(result.isEmpty() ? "Nu exista plante pentru filtrul selectat." : "Filtrarea a fost aplicata.");
     }
 
     public void clearFilters() {
@@ -1704,44 +2375,230 @@ public class PlantPresenter {
         view.showPlantMessage("Filtrele au fost resetate.");
     }
 
-    public void plantSelected(Plant plant) {
-        if (plant == null) {
+    public void plantSelected(Map<String, String> plantRow) {
+        if (plantRow == null) {
             view.clearPlantForm();
             return;
         }
-        view.populatePlantForm(plant);
-        String path = plant.getImages().isEmpty() ? "" : plant.getImages().get(0).getPath();
-        view.showPlantImagePreview(path);
+        view.populatePlantForm(plantRow);
+        view.showPlantImagePreview(extractFirstImagePath(plantRow.get("images")));
     }
 
     public void previewImage(String path) {
-        view.showPlantImagePreview(path);
+        view.showPlantImagePreview(extractFirstImagePath(path));
+    }
+
+    private List<Map<String, String>> toPlantRows(List<Plant> plants) {
+        List<Map<String, String>> rows = new ArrayList<>();
+        for (Plant plant : plants) {
+            Map<String, String> row = new HashMap<>();
+            row.put("id", String.valueOf(plant.getId()));
+            row.put("name", safe(plant.getName()));
+            row.put("species", safe(plant.getSpecies()));
+            row.put("type", plant.getType() == null ? "" : safe(plant.getType().getName()));
+            row.put("carnivorous", plant.isCarnivorous() ? "Da" : "Nu");
+            row.put("description", safe(plant.getDescription()));
+            row.put("images", safe(plant.getImagePathsAsText()));
+            rows.add(row);
+        }
+        return rows;
+    }
+
+    private PlantType findPlantTypeByName(String typeName) {
+        if (typeName == null || typeName.isBlank()) {
+            throw new IllegalArgumentException("Tipul plantei este invalid.");
+        }
+        for (PlantType type : plantService.getPlantTypes()) {
+            if (type.getName().equals(typeName)) {
+                return type;
+            }
+        }
+        throw new IllegalArgumentException("Tipul plantei este invalid.");
+    }
+
+    private int parseId(String idText, String message) {
+        try {
+            return Integer.parseInt(idText.trim());
+        } catch (Exception exception) {
+            throw new IllegalArgumentException(message);
+        }
+    }
+
+    private String extractFirstImagePath(String value) {
+        if (value == null || value.isBlank()) {
+            return "";
+        }
+        String[] parts = value.split(",");
+        return parts.length == 0 ? "" : parts[0].trim();
+    }
+
+    private String safe(String value) {
+        return value == null ? "" : value;
+    }
+
+    private void notifyPlantsChanged() {
+        if (plantsChangedNotifier != null) {
+            plantsChangedNotifier.run();
+        }
     }
 }
 </file>
 
-<file path="src/main/java/presenter/PlantViewContract.java">
+<file path="kernel-app/src/main/java/presenter/PlantViewContract.java">
 package presenter;
 
-import model.Plant;
-import model.PlantType;
-
 import java.util.List;
+import java.util.Map;
 
 public interface PlantViewContract {
     void setPlantPresenter(PlantPresenter presenter);
-    void displayPlants(List<Plant> plants);
-    void displayPlantTypes(List<PlantType> types);
+    void displayPlants(List<Map<String, String>> plants);
+    void displayPlantTypes(List<String> types);
     void showPlantMessage(String message);
-    void populatePlantForm(Plant plant);
+    void populatePlantForm(Map<String, String> plantData);
     void clearPlantForm();
     void showPlantImagePreview(String path);
 }
 </file>
 
-<file path="src/main/java/view/InstanceManagementPane.java">
+<file path="kernel-app/src/main/java/presenter/PluginLoader.java">
+package presenter;
+
+import contract.BotanicalPlugin;
+
+import java.nio.file.Path;
+import java.util.List;
+
+public interface PluginLoader {
+    List<BotanicalPlugin> loadPlugins(Path pluginsDirectory);
+}
+</file>
+
+<file path="kernel-app/src/main/java/presenter/PluginViewItem.java">
+package presenter;
+
+import javafx.scene.Node;
+
+public record PluginViewItem(String title, Node content) {
+}
+</file>
+
+<file path="kernel-app/src/main/java/presenter/ServicePluginLoader.java">
+package presenter;
+
+import contract.BotanicalPlugin;
+
+import java.io.IOException;
+import java.net.URL;
+import java.net.URLClassLoader;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.ServiceLoader;
+
+public class ServicePluginLoader implements PluginLoader {
+    private static final String JAR_EXTENSION = ".jar";
+    private static final List<String> DEVELOPMENT_PLUGIN_MODULES = List.of(
+            "export-csv-plugin",
+            "export-json-plugin",
+            "statistics-type-plugin",
+            "statistics-zone-plugin",
+            "statistics-carnivorous-plugin"
+    );
+    private final List<URLClassLoader> externalClassLoaders = new ArrayList<>();
+
+    @Override
+    public List<BotanicalPlugin> loadPlugins(Path pluginsDirectory) {
+        Map<String, BotanicalPlugin> pluginsById = new LinkedHashMap<>();
+        registerExternalPlugins(pluginsDirectory, pluginsById);
+        if (pluginsById.isEmpty()) {
+            registerDevelopmentPlugins(pluginsDirectory.getParent(), pluginsById);
+        }
+
+        return pluginsById.values().stream()
+                .sorted(Comparator.comparingInt(BotanicalPlugin::getOrder)
+                        .thenComparing(BotanicalPlugin::getDisplayName, String.CASE_INSENSITIVE_ORDER))
+                .toList();
+    }
+
+    private void registerExternalPlugins(Path pluginsDirectory, Map<String, BotanicalPlugin> pluginsById) {
+        if (!Files.isDirectory(pluginsDirectory)) {
+            return;
+        }
+
+        try (var paths = Files.list(pluginsDirectory)) {
+            List<Path> jars = paths
+                    .filter(Files::isRegularFile)
+                    .filter(path -> path.getFileName().toString().toLowerCase().endsWith(JAR_EXTENSION))
+                    .toList();
+
+            for (Path jar : jars) {
+                URLClassLoader classLoader = new URLClassLoader(
+                        new URL[]{jar.toUri().toURL()},
+                        BotanicalPlugin.class.getClassLoader()
+                );
+                externalClassLoaders.add(classLoader);
+                registerPlugins(ServiceLoader.load(BotanicalPlugin.class, classLoader), pluginsById);
+            }
+        } catch (IOException exception) {
+            throw new RuntimeException("Nu s-au putut incarca plug-in-urile externe.", exception);
+        }
+    }
+
+    private void registerDevelopmentPlugins(Path projectRoot, Map<String, BotanicalPlugin> pluginsById) {
+        if (projectRoot == null) {
+            return;
+        }
+
+        for (String moduleName : DEVELOPMENT_PLUGIN_MODULES) {
+            for (Path candidate : developmentCandidates(projectRoot, moduleName)) {
+                if (!Files.isDirectory(candidate)) {
+                    continue;
+                }
+
+                try {
+                    URLClassLoader classLoader = new URLClassLoader(
+                            new URL[]{candidate.toUri().toURL()},
+                            BotanicalPlugin.class.getClassLoader()
+                    );
+                    externalClassLoaders.add(classLoader);
+                    registerPlugins(ServiceLoader.load(BotanicalPlugin.class, classLoader), pluginsById);
+                } catch (IOException exception) {
+                    throw new RuntimeException("Nu s-au putut incarca plug-in-urile din mediul de dezvoltare.", exception);
+                }
+            }
+        }
+    }
+
+    private List<Path> developmentCandidates(Path projectRoot, String moduleName) {
+        return List.of(
+                projectRoot.resolve(moduleName).resolve("target").resolve("classes"),
+                projectRoot.resolve("out").resolve("production").resolve(moduleName),
+                projectRoot.resolve(moduleName).resolve("out").resolve("production").resolve(moduleName)
+        );
+    }
+
+    private void registerPlugins(ServiceLoader<BotanicalPlugin> serviceLoader,
+                                 Map<String, BotanicalPlugin> pluginsById) {
+        for (BotanicalPlugin plugin : serviceLoader) {
+            if (plugin == null || plugin.getId() == null || plugin.getId().isBlank()) {
+                continue;
+            }
+            pluginsById.putIfAbsent(plugin.getId(), plugin);
+        }
+    }
+}
+</file>
+
+<file path="kernel-app/src/main/java/view/InstanceManagementPane.java">
 package view;
 
+import javafx.animation.PauseTransition;
+import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -1749,21 +2606,24 @@ import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
-import model.Plant;
-import model.PlantInstance;
-import model.Zone;
+import javafx.util.Duration;
 import presenter.InstancePresenter;
 import presenter.InstanceViewContract;
 
-import java.io.FileInputStream;
+import java.io.File;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 
 public class InstanceManagementPane extends BorderPane implements InstanceViewContract {
     private InstancePresenter presenter;
 
-    private final TableView<PlantInstance> table = new TableView<>();
-    private final ComboBox<Plant> plantCombo = new ComboBox<>();
-    private final ComboBox<Zone> zoneCombo = new ComboBox<>();
+    private final TableView<Map<String, String>> table = new TableView<>();
+    private final ComboBox<String> plantCombo = new ComboBox<>();
+    private final ComboBox<String> zoneCombo = new ComboBox<>();
     private final TextField ageField = new TextField();
     private final TextField heightField = new TextField();
     private final TextField healthStatusField = new TextField();
@@ -1771,7 +2631,9 @@ public class InstanceManagementPane extends BorderPane implements InstanceViewCo
     private final TextField speciesSearchField = new TextField();
     private final Label messageLabel = new Label();
     private final ImageView imageView = new ImageView();
-    private Integer selectedInstanceId;
+    private String selectedInstanceId;
+
+    private final PauseTransition delay = new PauseTransition(Duration.millis(500));
 
     public InstanceManagementPane() {
         setPadding(new Insets(12));
@@ -1788,17 +2650,17 @@ public class InstanceManagementPane extends BorderPane implements InstanceViewCo
     }
 
     @Override
-    public void displayInstances(List<PlantInstance> instances) {
+    public void displayInstances(List<Map<String, String>> instances) {
         table.setItems(FXCollections.observableArrayList(instances));
     }
 
     @Override
-    public void displayPlantsForInstances(List<Plant> plants) {
+    public void displayPlantsForInstances(List<String> plants) {
         plantCombo.setItems(FXCollections.observableArrayList(plants));
     }
 
     @Override
-    public void displayZones(List<Zone> zones) {
+    public void displayZones(List<String> zones) {
         zoneCombo.setItems(FXCollections.observableArrayList(zones));
     }
 
@@ -1808,14 +2670,14 @@ public class InstanceManagementPane extends BorderPane implements InstanceViewCo
     }
 
     @Override
-    public void populateInstanceForm(PlantInstance instance) {
-        selectedInstanceId = instance.getId();
-        plantCombo.setValue(instance.getPlant());
-        zoneCombo.setValue(instance.getZone());
-        ageField.setText(String.valueOf(instance.getAge()));
-        heightField.setText(String.valueOf(instance.getHeightCm()));
-        healthStatusField.setText(instance.getHealthStatus());
-        imagePathField.setText(instance.getImagePath());
+    public void populateInstanceForm(Map<String, String> instanceData) {
+        selectedInstanceId = instanceData.get("id");
+        plantCombo.setValue(instanceData.getOrDefault("plant", ""));
+        zoneCombo.setValue(instanceData.getOrDefault("zone", ""));
+        ageField.setText(instanceData.getOrDefault("age", ""));
+        heightField.setText(instanceData.getOrDefault("height", ""));
+        healthStatusField.setText(instanceData.getOrDefault("healthStatus", ""));
+        imagePathField.setText(instanceData.getOrDefault("image", ""));
     }
 
     @Override
@@ -1838,7 +2700,7 @@ public class InstanceManagementPane extends BorderPane implements InstanceViewCo
 
     private Pane buildSearch() {
         HBox search = new HBox(10,
-                new Label("Caută exemplare după specie"),
+                new Label("Caută după specie"),
                 speciesSearchField,
                 buildButton("Caută", this::search),
                 buildButton("Reset", this::resetSearch)
@@ -1881,44 +2743,59 @@ public class InstanceManagementPane extends BorderPane implements InstanceViewCo
     }
 
     private void configureTable() {
-        TableColumn<PlantInstance, String> plantCol = new TableColumn<>("Plantă");
-        plantCol.setCellValueFactory(data -> new javafx.beans.property.SimpleStringProperty(data.getValue().getPlant().getName()));
+        TableColumn<Map<String, String>, String> plantCol = new TableColumn<>("Plantă");
+        plantCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getOrDefault("plant", "")));
 
-        TableColumn<PlantInstance, String> speciesCol = new TableColumn<>("Specie");
-        speciesCol.setCellValueFactory(data -> new javafx.beans.property.SimpleStringProperty(data.getValue().getPlant().getSpecies()));
+        TableColumn<Map<String, String>, String> speciesCol = new TableColumn<>("Specie");
+        speciesCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getOrDefault("species", "")));
 
-        TableColumn<PlantInstance, String> zoneCol = new TableColumn<>("Zonă");
-        zoneCol.setCellValueFactory(data -> new javafx.beans.property.SimpleStringProperty(data.getValue().getZone().getName()));
+        TableColumn<Map<String, String>, String> zoneCol = new TableColumn<>("Zonă");
+        zoneCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getOrDefault("zone", "")));
 
-        TableColumn<PlantInstance, String> ageCol = new TableColumn<>("Vârstă");
-        ageCol.setCellValueFactory(data -> new javafx.beans.property.SimpleStringProperty(String.valueOf(data.getValue().getAge())));
+        TableColumn<Map<String, String>, String> imageCol = new TableColumn<>("Imagine");
+        imageCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getOrDefault("image", "")));
 
-        TableColumn<PlantInstance, String> heightCol = new TableColumn<>("Înălțime cm");
-        heightCol.setCellValueFactory(data -> new javafx.beans.property.SimpleStringProperty(String.valueOf(data.getValue().getHeightCm())));
+        imageCol.setCellFactory(col -> new TableCell<>() {
+            private final ImageView cellImgView = new ImageView();
+            {
+                cellImgView.setFitWidth(60);
+                cellImgView.setFitHeight(60);
+                cellImgView.setPreserveRatio(true);
+            }
 
-        TableColumn<PlantInstance, String> healthCol = new TableColumn<>("Stare");
-        healthCol.setCellValueFactory(data -> new javafx.beans.property.SimpleStringProperty(data.getValue().getHealthStatus()));
+            @Override
+            protected void updateItem(String path, boolean empty) {
+                super.updateItem(path, empty);
 
-        TableColumn<PlantInstance, String> imageCol = new TableColumn<>("Imagine");
-        imageCol.setCellValueFactory(data -> new javafx.beans.property.SimpleStringProperty(data.getValue().getImagePath()));
-
-        table.getColumns().addAll(plantCol, speciesCol, zoneCol, ageCol, heightCol, healthCol, imageCol);
-        table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS);
-        table.getSelectionModel().selectedItemProperty().addListener((obs, oldValue, newValue) -> {
-            if (presenter != null) {
-                presenter.instanceSelected(newValue);
+                Optional.ofNullable(empty ? null : path)
+                        .filter(p -> !p.isBlank())
+                        .map(InstanceManagementPane.this::loadImage)
+                        .ifPresentOrElse(img -> {
+                            cellImgView.setImage(img);
+                            setGraphic(cellImgView);
+                            setAlignment(Pos.CENTER);
+                        }, () -> setGraphic(null));
             }
         });
+
+        table.getColumns().addAll(plantCol, speciesCol, zoneCol, imageCol);
+        table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS);
+
+        table.getSelectionModel().selectedItemProperty().addListener((obs, oldValue, newValue) ->
+                Optional.ofNullable(presenter).ifPresent(p -> p.instanceSelected(newValue))
+        );
     }
 
     private void configurePreview() {
         imageView.setFitWidth(260);
         imageView.setFitHeight(180);
         imageView.setPreserveRatio(true);
+
         imagePathField.textProperty().addListener((obs, oldValue, newValue) -> {
-            if (presenter != null) {
-                presenter.previewImage(newValue);
-            }
+            delay.setOnFinished(event ->
+                    Optional.ofNullable(presenter).ifPresent(p -> p.previewImage(newValue))
+            );
+            delay.playFromStart();
         });
     }
 
@@ -1940,23 +2817,23 @@ public class InstanceManagementPane extends BorderPane implements InstanceViewCo
     }
 
     private void updateInstance() {
-        if (selectedInstanceId == null) {
-            showInstanceMessage("Selectează un exemplar pentru actualizare.");
-            return;
-        }
-        presenter.updateInstance(
-                selectedInstanceId,
-                plantCombo.getValue(),
-                zoneCombo.getValue(),
-                ageField.getText(),
-                heightField.getText(),
-                healthStatusField.getText(),
-                imagePathField.getText()
-        );
+        Optional.ofNullable(selectedInstanceId)
+                .ifPresentOrElse(
+                        id -> presenter.updateInstance(
+                                id,
+                                plantCombo.getValue(),
+                                zoneCombo.getValue(),
+                                ageField.getText(),
+                                heightField.getText(),
+                                healthStatusField.getText(),
+                                imagePathField.getText()
+                        ),
+                        () -> showInstanceMessage("Selectează un exemplar pentru actualizare.")
+                );
     }
 
     private void deleteInstance() {
-        presenter.deleteInstance(table.getSelectionModel().getSelectedItem());
+        presenter.deleteInstance(selectedInstanceId);
     }
 
     private void search() {
@@ -1969,25 +2846,66 @@ public class InstanceManagementPane extends BorderPane implements InstanceViewCo
     }
 
     private Image loadImage(String path) {
-        if (path == null || path.isBlank()) {
-            return null;
-        }
-        try {
-            return new Image(new FileInputStream(path));
-        } catch (Exception ignored) {
-            return null;
-        }
+        return Optional.ofNullable(path)
+                .map(String::trim)
+                .filter(p -> !p.isBlank())
+                .map(p -> {
+                    try {
+                        return isWebUrl(p)
+                                ? loadFromWeb(p)
+                                : loadFromFile(p);
+                    } catch (Exception e) {
+                        return null;
+                    }
+                })
+                .orElse(null);
+    }
+
+    private Image loadFromWeb(String urlStr) throws Exception {
+        URL url = new URL(urlStr);
+        HttpURLConnection connection = (HttpURLConnection) url.openConnection();
+        connection.setRequestProperty("User-Agent", "Mozilla/5.0");
+        connection.setConnectTimeout(5000);
+        connection.setReadTimeout(5000);
+
+        return connection.getResponseCode() == HttpURLConnection.HTTP_OK
+                ? new Image(connection.getInputStream())
+                : null;
+    }
+
+    private Image loadFromFile(String path) {
+        File file = new File(path);
+        return file.exists()
+                ? new Image(file.toURI().toString(), true)
+                : null;
+    }
+
+    private boolean isWebUrl(String path) {
+        return Optional.ofNullable(path)
+                .map(String::toLowerCase)
+                .map(p -> p.startsWith("http://") || p.startsWith("https://"))
+                .orElse(false);
+    }
+
+    private boolean isSupportedImage(String path) {
+        return Optional.ofNullable(path)
+                .map(String::toLowerCase)
+                .map(p -> p.endsWith(".png") || p.endsWith(".jpg") || p.endsWith(".jpeg"))
+                .orElse(false);
     }
 }
 </file>
 
-<file path="src/main/java/view/MainApp.java">
+<file path="kernel-app/src/main/java/view/MainApp.java">
 package view;
 
 import javafx.application.Application;
+import javafx.geometry.Insets;
 import javafx.scene.Scene;
+import javafx.scene.control.Label;
 import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
+import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 import model.BootstrapData;
 import model.DatabaseConnection;
@@ -1997,12 +2915,23 @@ import model.PlantRepository;
 import model.PlantService;
 import model.PlantTypeRepository;
 import model.ZoneRepository;
+import presenter.DefaultBotanicalPluginContext;
 import presenter.InstancePresenter;
+import presenter.MainPresenter;
+import presenter.PluginViewItem;
 import presenter.PlantPresenter;
+import presenter.ServicePluginLoader;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
 
 public class MainApp extends Application {
     @Override
     public void start(Stage stage) {
+        Path applicationDirectory = resolveApplicationDirectory();
+        createApplicationDirectories(applicationDirectory);
+
         DatabaseConnection.initializeDatabase();
         BootstrapData.seed();
 
@@ -2017,10 +2946,10 @@ public class MainApp extends Application {
         PlantManagementPane plantPane = new PlantManagementPane();
         InstanceManagementPane instancePane = new InstanceManagementPane();
 
-        PlantPresenter plantPresenter = new PlantPresenter(plantPane, plantService);
         InstancePresenter instancePresenter = new InstancePresenter(instancePane, plantInstanceService, plantService);
-        plantPresenter.initialize();
+        PlantPresenter plantPresenter = new PlantPresenter(plantPane, plantService, instancePresenter::loadPlantsAndZones);
         instancePresenter.initialize();
+        plantPresenter.initialize();
 
         TabPane tabPane = new TabPane();
         Tab plantTab = new Tab("Administrare Plante", plantPane);
@@ -2029,21 +2958,67 @@ public class MainApp extends Application {
         instanceTab.setClosable(false);
         tabPane.getTabs().addAll(plantTab, instanceTab);
 
-        Scene scene = new Scene(tabPane, 1400, 760);
+        Label messageLabel = new Label();
+        BorderPane root = new BorderPane(tabPane);
+        root.setPadding(new Insets(12));
+        root.setBottom(messageLabel);
+        BorderPane.setMargin(messageLabel, new Insets(12, 0, 0, 0));
+
+        DefaultBotanicalPluginContext context = new DefaultBotanicalPluginContext(
+                plantService,
+                plantInstanceService,
+                applicationDirectory
+        );
+        MainPresenter mainPresenter = new MainPresenter(
+                new ServicePluginLoader(),
+                context,
+                applicationDirectory.resolve("plugins")
+        );
+
+        for (PluginViewItem pluginTab : mainPresenter.loadPluginTabs()) {
+            Tab tab = new Tab(pluginTab.title(), pluginTab.content());
+            tab.setClosable(false);
+            tabPane.getTabs().add(tab);
+        }
+        messageLabel.setText(mainPresenter.getStatusMessage());
+
+        Scene scene = new Scene(root, 1400, 760);
         stage.setScene(scene);
-        stage.setTitle("Botanical Garden Management System - MVP");
+        stage.setTitle("Botanical Garden Management System - Tema 3 - Microkernel MVP");
         stage.show();
     }
 
     public static void main(String[] args) {
         launch(args);
     }
+
+    private Path resolveApplicationDirectory() {
+        Path workingDirectory = Path.of("").toAbsolutePath().normalize();
+        Path fileName = workingDirectory.getFileName();
+
+        if (fileName != null && "kernel-app".equalsIgnoreCase(fileName.toString()) && workingDirectory.getParent() != null) {
+            return workingDirectory.getParent();
+        }
+
+        return workingDirectory;
+    }
+
+    private void createApplicationDirectories(Path applicationDirectory) {
+        try {
+            Files.createDirectories(applicationDirectory.resolve("plugins"));
+            Files.createDirectories(applicationDirectory.resolve("exports"));
+        } catch (Exception exception) {
+            throw new RuntimeException("Nu s-au putut crea directoarele aplicatiei.", exception);
+        }
+    }
 }
 </file>
 
-<file path="src/main/java/view/PlantManagementPane.java">
+<file path="kernel-app/src/main/java/view/PlantManagementPane.java">
 package view;
 
+import javafx.animation.PauseTransition;
+import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -2051,32 +3026,37 @@ import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
-import model.Plant;
-import model.PlantType;
+import javafx.util.Duration;
 import presenter.PlantPresenter;
 import presenter.PlantViewContract;
 
-import java.io.FileInputStream;
+import java.io.File;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 
 public class PlantManagementPane extends BorderPane implements PlantViewContract {
     private PlantPresenter presenter;
 
-    private final TableView<Plant> table = new TableView<>();
+    private final TableView<Map<String, String>> table = new TableView<>();
     private final TextField nameField = new TextField();
     private final TextField speciesField = new TextField();
-    private final ComboBox<PlantType> typeCombo = new ComboBox<>();
+    private final ComboBox<String> typeCombo = new ComboBox<>();
     private final CheckBox carnivorousCheck = new CheckBox("Carnivoră");
     private final TextArea descriptionArea = new TextArea();
     private final TextField imagePathsField = new TextField();
 
-    private final ComboBox<PlantType> filterTypeCombo = new ComboBox<>();
+    private final ComboBox<String> filterTypeCombo = new ComboBox<>();
     private final TextField filterSpeciesField = new TextField();
     private final ComboBox<String> filterCarnivorousCombo = new ComboBox<>();
 
     private final Label messageLabel = new Label();
     private final ImageView imageView = new ImageView();
-    private Integer selectedPlantId;
+    private String selectedPlantId;
+
+    private final PauseTransition delay = new PauseTransition(Duration.millis(500));
 
     public PlantManagementPane() {
         setPadding(new Insets(12));
@@ -2093,12 +3073,12 @@ public class PlantManagementPane extends BorderPane implements PlantViewContract
     }
 
     @Override
-    public void displayPlants(List<Plant> plants) {
+    public void displayPlants(List<Map<String, String>> plants) {
         table.setItems(FXCollections.observableArrayList(plants));
     }
 
     @Override
-    public void displayPlantTypes(List<PlantType> types) {
+    public void displayPlantTypes(List<String> types) {
         typeCombo.setItems(FXCollections.observableArrayList(types));
         filterTypeCombo.setItems(FXCollections.observableArrayList(types));
     }
@@ -2109,14 +3089,19 @@ public class PlantManagementPane extends BorderPane implements PlantViewContract
     }
 
     @Override
-    public void populatePlantForm(Plant plant) {
-        selectedPlantId = plant.getId();
-        nameField.setText(plant.getName());
-        speciesField.setText(plant.getSpecies());
-        typeCombo.setValue(plant.getType());
-        carnivorousCheck.setSelected(plant.isCarnivorous());
-        descriptionArea.setText(plant.getDescription());
-        imagePathsField.setText(plant.getImagePathsAsText());
+    public void populatePlantForm(Map<String, String> plantData) {
+        selectedPlantId = plantData.get("id");
+        nameField.setText(plantData.getOrDefault("name", ""));
+        speciesField.setText(plantData.getOrDefault("species", ""));
+        typeCombo.setValue(plantData.getOrDefault("type", ""));
+        carnivorousCheck.setSelected(
+                Optional.ofNullable(plantData.getOrDefault("carnivorous", ""))
+                        .map(String::toLowerCase)
+                        .map("da"::equals)
+                        .orElse(false)
+        );
+        descriptionArea.setText(plantData.getOrDefault("description", ""));
+        imagePathsField.setText(plantData.getOrDefault("images", ""));
     }
 
     @Override
@@ -2145,6 +3130,7 @@ public class PlantManagementPane extends BorderPane implements PlantViewContract
 
     private Pane buildForm() {
         descriptionArea.setPrefRowCount(5);
+
         VBox form = new VBox(8,
                 new Label("Formular plantă"),
                 new Label("Denumire"), nameField,
@@ -2157,6 +3143,7 @@ public class PlantManagementPane extends BorderPane implements PlantViewContract
                 new Label("Previzualizare"),
                 imageView
         );
+
         form.setPadding(new Insets(0, 0, 0, 12));
         form.setPrefWidth(340);
         return form;
@@ -2165,6 +3152,7 @@ public class PlantManagementPane extends BorderPane implements PlantViewContract
     private Pane buildFilters() {
         filterCarnivorousCombo.setItems(FXCollections.observableArrayList("Toate", "Da", "Nu"));
         filterCarnivorousCombo.setValue("Toate");
+
         HBox filters = new HBox(10,
                 new Label("Filtru tip"), filterTypeCombo,
                 new Label("Filtru specie"), filterSpeciesField,
@@ -2172,55 +3160,81 @@ public class PlantManagementPane extends BorderPane implements PlantViewContract
                 buildButton("Aplică", this::applyFilters),
                 buildButton("Reset", this::resetFilters)
         );
+
         filters.setPadding(new Insets(0, 0, 12, 0));
         filters.setAlignment(Pos.CENTER_LEFT);
         return filters;
     }
 
     private Pane buildFormButtons() {
-        HBox buttons = new HBox(8,
+        return new HBox(8,
                 buildButton("Adaugă", this::addPlant),
                 buildButton("Actualizează", this::updatePlant),
                 buildButton("Șterge", this::deletePlant),
                 buildButton("Curăță", this::clearPlantForm)
         );
-        return buttons;
     }
 
     private void configureTable() {
-        TableColumn<Plant, String> nameCol = new TableColumn<>("Denumire");
-        nameCol.setCellValueFactory(data -> new javafx.beans.property.SimpleStringProperty(data.getValue().getName()));
+        TableColumn<Map<String, String>, String> nameCol = new TableColumn<>("Denumire");
+        nameCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getOrDefault("name", "")));
 
-        TableColumn<Plant, String> speciesCol = new TableColumn<>("Specie");
-        speciesCol.setCellValueFactory(data -> new javafx.beans.property.SimpleStringProperty(data.getValue().getSpecies()));
+        TableColumn<Map<String, String>, String> speciesCol = new TableColumn<>("Specie");
+        speciesCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getOrDefault("species", "")));
 
-        TableColumn<Plant, String> typeCol = new TableColumn<>("Tip");
-        typeCol.setCellValueFactory(data -> new javafx.beans.property.SimpleStringProperty(data.getValue().getType().getName()));
+        TableColumn<Map<String, String>, String> typeCol = new TableColumn<>("Tip");
+        typeCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getOrDefault("type", "")));
 
-        TableColumn<Plant, String> carnivorousCol = new TableColumn<>("Carnivoră");
-        carnivorousCol.setCellValueFactory(data -> new javafx.beans.property.SimpleStringProperty(data.getValue().isCarnivorous() ? "Da" : "Nu"));
+        TableColumn<Map<String, String>, String> carnivorousCol = new TableColumn<>("Carnivoră");
+        carnivorousCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getOrDefault("carnivorous", "")));
 
-        TableColumn<Plant, String> imageCol = new TableColumn<>("Imagini");
-        imageCol.setCellValueFactory(data -> new javafx.beans.property.SimpleStringProperty(data.getValue().getImagePathsAsText()));
+        TableColumn<Map<String, String>, String> imageCol = new TableColumn<>("Imagine");
+        imageCol.setCellValueFactory(data ->
+                new SimpleStringProperty(data.getValue().getOrDefault("images", ""))
+        );
+
+        imageCol.setCellFactory(col -> new TableCell<>() {
+            private final ImageView cellImageView = new ImageView();
+
+            {
+                cellImageView.setFitWidth(80);
+                cellImageView.setFitHeight(80);
+                cellImageView.setPreserveRatio(true);
+            }
+
+            @Override
+            protected void updateItem(String url, boolean empty) {
+                super.updateItem(url, empty);
+
+                Optional.ofNullable(empty ? null : url)
+                        .filter(u -> !u.isBlank())
+                        .map(PlantManagementPane.this::loadImage)
+                        .ifPresentOrElse(img -> {
+                            cellImageView.setImage(img);
+                            setGraphic(cellImageView);
+                            setAlignment(Pos.CENTER);
+                        }, () -> setGraphic(null));
+            }
+        });
 
         table.getColumns().addAll(nameCol, speciesCol, typeCol, carnivorousCol, imageCol);
         table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS);
-        table.getSelectionModel().selectedItemProperty().addListener((obs, oldValue, newValue) -> {
-            if (presenter != null) {
-                presenter.plantSelected(newValue);
-            }
-        });
+
+        table.getSelectionModel().selectedItemProperty().addListener((obs, oldValue, newValue) ->
+                Optional.ofNullable(presenter).ifPresent(p -> p.plantSelected(newValue))
+        );
     }
 
     private void configurePreview() {
         imageView.setFitWidth(280);
         imageView.setFitHeight(180);
         imageView.setPreserveRatio(true);
+
         imagePathsField.textProperty().addListener((obs, oldValue, newValue) -> {
-            if (presenter != null) {
-                String firstPath = newValue == null ? "" : newValue.split(",")[0].trim();
-                presenter.previewImage(firstPath);
-            }
+            delay.setOnFinished(event ->
+                    Optional.ofNullable(presenter).ifPresent(p -> p.previewImage(newValue))
+            );
+            delay.playFromStart();
         });
     }
 
@@ -2242,35 +3256,36 @@ public class PlantManagementPane extends BorderPane implements PlantViewContract
     }
 
     private void updatePlant() {
-        if (selectedPlantId == null) {
-            showPlantMessage("Selectează o plantă pentru actualizare.");
-            return;
-        }
-        presenter.updatePlant(
-                selectedPlantId,
-                nameField.getText(),
-                speciesField.getText(),
-                typeCombo.getValue(),
-                carnivorousCheck.isSelected(),
-                descriptionArea.getText(),
-                imagePathsField.getText()
-        );
+        Optional.ofNullable(selectedPlantId)
+                .ifPresentOrElse(
+                        id -> presenter.updatePlant(
+                                id,
+                                nameField.getText(),
+                                speciesField.getText(),
+                                typeCombo.getValue(),
+                                carnivorousCheck.isSelected(),
+                                descriptionArea.getText(),
+                                imagePathsField.getText()
+                        ),
+                        () -> showPlantMessage("Selectează o plantă pentru actualizare.")
+                );
     }
 
     private void deletePlant() {
-        presenter.deletePlant(table.getSelectionModel().getSelectedItem());
+        presenter.deletePlant(selectedPlantId);
     }
 
     private void applyFilters() {
-        PlantType type = filterTypeCombo.getValue();
-        String carnText = filterCarnivorousCombo.getValue();
-        Boolean carnivorous = null;
-        if ("Da".equals(carnText)) {
-            carnivorous = true;
-        } else if ("Nu".equals(carnText)) {
-            carnivorous = false;
-        }
-        presenter.filterPlants(type == null ? null : type.getName(), filterSpeciesField.getText(), carnivorous);
+        Map<String, Boolean> map = Map.of(
+                "Da", true,
+                "Nu", false
+        );
+
+        presenter.filterPlants(
+                filterTypeCombo.getValue(),
+                filterSpeciesField.getText(),
+                map.get(filterCarnivorousCombo.getValue())
+        );
     }
 
     private void resetFilters() {
@@ -2280,17 +3295,884 @@ public class PlantManagementPane extends BorderPane implements PlantViewContract
         presenter.clearFilters();
     }
 
-    private Image loadImage(String path) {
-        if (path == null || path.isBlank()) {
-            return null;
-        }
-        try {
-            return new Image(new FileInputStream(path));
-        } catch (Exception ignored) {
-            return null;
-        }
+    private Image loadImage(String rawPath) {
+        return Optional.ofNullable(extractFirstImagePath(rawPath))
+                .filter(p -> !p.isBlank())
+                .map(p -> {
+                    try {
+                        return isWebUrl(p)
+                                ? loadFromWeb(p)
+                                : loadFromFile(p);
+                    } catch (Exception e) {
+                        return null;
+                    }
+                })
+                .orElse(null);
+    }
+
+    private Image loadFromWeb(String path) throws Exception {
+        URL url = new URL(path);
+        HttpURLConnection connection = (HttpURLConnection) url.openConnection();
+
+        connection.setRequestProperty("User-Agent", "Mozilla/5.0");
+        connection.setConnectTimeout(5000);
+        connection.setReadTimeout(5000);
+
+        return connection.getResponseCode() == 429
+                ? null
+                : new Image(connection.getInputStream());
+    }
+
+    private Image loadFromFile(String path) {
+        File file = new File(path);
+        return file.exists()
+                ? new Image(file.toURI().toString(), true)
+                : null;
+    }
+
+    private String extractFirstImagePath(String rawPath) {
+        return Optional.ofNullable(rawPath)
+                .filter(p -> !p.isBlank())
+                .map(p -> p.split(","))
+                .map(parts -> parts.length == 0 ? "" : parts[0].trim())
+                .orElse("");
+    }
+
+    private boolean isWebUrl(String path) {
+        return Optional.ofNullable(path)
+                .map(String::toLowerCase)
+                .map(p -> p.startsWith("http://") || p.startsWith("https://"))
+                .orElse(false);
+    }
+
+    private boolean isSupportedImage(String path) {
+        return Optional.ofNullable(path)
+                .map(String::toLowerCase)
+                .map(p -> p.endsWith(".png") || p.endsWith(".jpg") || p.endsWith(".jpeg"))
+                .orElse(false);
     }
 }
+</file>
+
+<file path="plugin-contracts/pom.xml">
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.example</groupId>
+        <artifactId>botanical-garden-microkernel-parent</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>plugin-contracts</artifactId>
+    <packaging>jar</packaging>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-controls</artifactId>
+        </dependency>
+    </dependencies>
+</project>
+</file>
+
+<file path="plugin-contracts/src/main/java/contract/BotanicalPlugin.java">
+package contract;
+
+import javafx.scene.Node;
+
+public interface BotanicalPlugin {
+    String getId();
+    String getDisplayName();
+    PluginCategory getCategory();
+
+    default int getOrder() {
+        return 0;
+    }
+
+    Node createContent(BotanicalPluginContext context);
+}
+</file>
+
+<file path="plugin-contracts/src/main/java/contract/BotanicalPluginContext.java">
+package contract;
+
+import contract.dto.PlantDto;
+import contract.dto.PlantInstanceDto;
+
+import java.nio.file.Path;
+import java.util.List;
+
+public interface BotanicalPluginContext {
+    List<PlantDto> getPlants();
+    List<PlantInstanceDto> getPlantInstances();
+    Path getApplicationDirectory();
+}
+</file>
+
+<file path="plugin-contracts/src/main/java/contract/dto/PlantDto.java">
+package contract.dto;
+
+import java.util.List;
+
+public record PlantDto(
+        int id,
+        String name,
+        String species,
+        String typeName,
+        boolean carnivorous,
+        String description,
+        List<String> imagePaths
+) {
+    public PlantDto {
+        imagePaths = List.copyOf(imagePaths);
+    }
+}
+</file>
+
+<file path="plugin-contracts/src/main/java/contract/dto/PlantInstanceDto.java">
+package contract.dto;
+
+public record PlantInstanceDto(
+        int id,
+        String plantName,
+        String plantSpecies,
+        String zoneName,
+        int age,
+        double heightCm,
+        String healthStatus,
+        String imagePath
+) {
+}
+</file>
+
+<file path="plugin-contracts/src/main/java/contract/PluginCategory.java">
+package contract;
+
+public enum PluginCategory {
+    EXPORT,
+    STATISTICS
+}
+</file>
+
+<file path="run.ps1">
+param(
+    [switch]$SkipBuild,
+    [switch]$SkipRun
+)
+
+$ErrorActionPreference = "Stop"
+Set-Location $PSScriptRoot
+
+if (-not $SkipBuild) {
+    Write-Host "Building Tema 3 modules..."
+    mvn package
+    if ($LASTEXITCODE -ne 0) {
+        exit $LASTEXITCODE
+    }
+}
+
+Write-Host "Syncing plugin jars..."
+powershell -ExecutionPolicy Bypass -File "$PSScriptRoot\sync-plugins.ps1"
+if ($LASTEXITCODE -ne 0) {
+    exit $LASTEXITCODE
+}
+
+if (-not $SkipRun) {
+    Write-Host "Starting Tema 3 application..."
+    mvn -f "$PSScriptRoot\kernel-app\pom.xml" javafx:run
+    exit $LASTEXITCODE
+}
+</file>
+
+<file path="statistics-carnivorous-plugin/pom.xml">
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.example</groupId>
+        <artifactId>botanical-garden-microkernel-parent</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>statistics-carnivorous-plugin</artifactId>
+    <packaging>jar</packaging>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.example</groupId>
+            <artifactId>plugin-contracts</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-controls</artifactId>
+        </dependency>
+    </dependencies>
+</project>
+</file>
+
+<file path="statistics-carnivorous-plugin/src/main/java/plugin/statistics/CarnivorousStatisticsPlugin.java">
+package plugin.statistics;
+
+import contract.BotanicalPlugin;
+import contract.BotanicalPluginContext;
+import contract.PluginCategory;
+import javafx.geometry.Insets;
+import javafx.scene.Node;
+import javafx.scene.chart.PieChart;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
+import javafx.scene.layout.VBox;
+
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+
+public class CarnivorousStatisticsPlugin implements BotanicalPlugin {
+    private static final DateTimeFormatter TIME_FORMATTER = DateTimeFormatter.ofPattern("HH:mm:ss");
+
+    @Override
+    public String getId() {
+        return "statistics-carnivorous";
+    }
+
+    @Override
+    public String getDisplayName() {
+        return "Statistici Carnivore";
+    }
+
+    @Override
+    public PluginCategory getCategory() {
+        return PluginCategory.STATISTICS;
+    }
+
+    @Override
+    public int getOrder() {
+        return 30;
+    }
+
+    @Override
+    public Node createContent(BotanicalPluginContext context) {
+        TextArea outputArea = buildOutputArea();
+        Label statusLabel = new Label("Statistica initiala este afisata mai jos.");
+        PieChart chart = buildChart();
+        Button refreshButton = new Button("Calculeaza statistica");
+        refreshButton.setOnAction(event -> refreshStatistics(context, outputArea, chart, statusLabel));
+        refreshStatistics(context, outputArea, chart, statusLabel);
+
+        VBox root = new VBox(
+                10,
+                new Label("Raport intre plante carnivore si necarnivore."),
+                refreshButton,
+                statusLabel,
+                outputArea,
+                chart
+        );
+        root.setPadding(new Insets(12));
+        return root;
+    }
+
+    private void refreshStatistics(BotanicalPluginContext context,
+                                   TextArea outputArea,
+                                   PieChart chart,
+                                   Label statusLabel) {
+        long carnivorousCount = context.getPlants().stream()
+                .filter(plant -> plant.carnivorous())
+                .count();
+        long totalCount = context.getPlants().size();
+        long nonCarnivorousCount = totalCount - carnivorousCount;
+
+        outputArea.setText(buildStatistics(carnivorousCount, nonCarnivorousCount, totalCount));
+        populateChart(chart, carnivorousCount, nonCarnivorousCount);
+        statusLabel.setText("Statistica actualizata la " + LocalTime.now().format(TIME_FORMATTER) + ".");
+    }
+
+    private String buildStatistics(long carnivorousCount, long nonCarnivorousCount, long totalCount) {
+        double percentage = totalCount == 0 ? 0.0 : (carnivorousCount * 100.0) / totalCount;
+
+        return "Plante carnivore: " + carnivorousCount + "\n"
+                + "Plante necarnivore: " + nonCarnivorousCount + "\n"
+                + "Total plante: " + totalCount + "\n"
+                + "Procent carnivore: " + String.format("%.2f", percentage) + "%";
+    }
+
+    private void populateChart(PieChart chart, long carnivorousCount, long nonCarnivorousCount) {
+        chart.getData().setAll(
+                new PieChart.Data("Carnivore", carnivorousCount),
+                new PieChart.Data("Necarnivore", nonCarnivorousCount)
+        );
+    }
+
+    private PieChart buildChart() {
+        PieChart chart = new PieChart();
+        chart.setTitle("Raport carnivore vs necarnivore");
+        chart.setLabelsVisible(true);
+        chart.setLegendVisible(true);
+        chart.setClockwise(true);
+        chart.setPrefHeight(260);
+        return chart;
+    }
+
+    private TextArea buildOutputArea() {
+        TextArea outputArea = new TextArea();
+        outputArea.setEditable(false);
+        outputArea.setWrapText(true);
+        outputArea.setPrefRowCount(12);
+        return outputArea;
+    }
+}
+</file>
+
+<file path="statistics-carnivorous-plugin/src/main/resources/META-INF/services/contract.BotanicalPlugin">
+plugin.statistics.CarnivorousStatisticsPlugin
+</file>
+
+<file path="statistics-type-plugin/pom.xml">
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.example</groupId>
+        <artifactId>botanical-garden-microkernel-parent</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>statistics-type-plugin</artifactId>
+    <packaging>jar</packaging>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.example</groupId>
+            <artifactId>plugin-contracts</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-controls</artifactId>
+        </dependency>
+    </dependencies>
+</project>
+</file>
+
+<file path="statistics-type-plugin/src/main/java/plugin/statistics/TypeStatisticsPlugin.java">
+package plugin.statistics;
+
+import contract.BotanicalPlugin;
+import contract.BotanicalPluginContext;
+import contract.PluginCategory;
+import contract.dto.PlantDto;
+import javafx.geometry.Insets;
+import javafx.scene.Node;
+import javafx.scene.chart.BarChart;
+import javafx.scene.chart.CategoryAxis;
+import javafx.scene.chart.NumberAxis;
+import javafx.scene.chart.XYChart;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
+import javafx.scene.layout.VBox;
+
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Map;
+import java.util.TreeMap;
+
+public class TypeStatisticsPlugin implements BotanicalPlugin {
+    private static final DateTimeFormatter TIME_FORMATTER = DateTimeFormatter.ofPattern("HH:mm:ss");
+
+    @Override
+    public String getId() {
+        return "statistics-by-type";
+    }
+
+    @Override
+    public String getDisplayName() {
+        return "Statistici Tipuri";
+    }
+
+    @Override
+    public PluginCategory getCategory() {
+        return PluginCategory.STATISTICS;
+    }
+
+    @Override
+    public int getOrder() {
+        return 10;
+    }
+
+    @Override
+    public Node createContent(BotanicalPluginContext context) {
+        TextArea outputArea = buildOutputArea();
+        Label statusLabel = new Label("Statistica initiala este afisata mai jos.");
+        BarChart<String, Number> chart = buildChart();
+        Button refreshButton = new Button("Calculeaza statistica");
+        refreshButton.setOnAction(event -> refreshStatistics(context, outputArea, chart, statusLabel));
+        refreshStatistics(context, outputArea, chart, statusLabel);
+
+        VBox root = new VBox(
+                10,
+                new Label("Numarul de plante grupate dupa tip."),
+                refreshButton,
+                statusLabel,
+                outputArea,
+                chart
+        );
+        root.setPadding(new Insets(12));
+        return root;
+    }
+
+    private void refreshStatistics(BotanicalPluginContext context,
+                                   TextArea outputArea,
+                                   BarChart<String, Number> chart,
+                                   Label statusLabel) {
+        Map<String, Integer> counts = buildCounts(context);
+        outputArea.setText(buildStatistics(context, counts));
+        populateChart(chart, counts);
+        statusLabel.setText("Statistica actualizata la " + LocalTime.now().format(TIME_FORMATTER) + ".");
+    }
+
+    private Map<String, Integer> buildCounts(BotanicalPluginContext context) {
+        Map<String, Integer> counts = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
+
+        for (PlantDto plant : context.getPlants()) {
+            String type = plant.typeName().isBlank() ? "Necunoscut" : plant.typeName();
+            counts.merge(type, 1, Integer::sum);
+        }
+
+        return counts;
+    }
+
+    private String buildStatistics(BotanicalPluginContext context, Map<String, Integer> counts) {
+        StringBuilder builder = new StringBuilder("Plante pe tip:\n");
+        counts.forEach((type, count) -> builder.append(type).append(": ").append(count).append('\n'));
+        builder.append("Total plante: ").append(context.getPlants().size());
+        return builder.toString();
+    }
+
+    private void populateChart(BarChart<String, Number> chart, Map<String, Integer> counts) {
+        XYChart.Series<String, Number> series = new XYChart.Series<>();
+        series.setName("Plante");
+        counts.forEach((type, count) -> series.getData().add(new XYChart.Data<>(type, count)));
+        chart.getData().setAll(series);
+    }
+
+    private BarChart<String, Number> buildChart() {
+        CategoryAxis xAxis = new CategoryAxis();
+        xAxis.setLabel("Tip planta");
+
+        NumberAxis yAxis = new NumberAxis();
+        yAxis.setLabel("Numar plante");
+
+        BarChart<String, Number> chart = new BarChart<>(xAxis, yAxis);
+        chart.setTitle("Distributie plante pe tip");
+        chart.setLegendVisible(false);
+        chart.setAnimated(false);
+        chart.setPrefHeight(260);
+        return chart;
+    }
+
+    private TextArea buildOutputArea() {
+        TextArea outputArea = new TextArea();
+        outputArea.setEditable(false);
+        outputArea.setWrapText(true);
+        outputArea.setPrefRowCount(12);
+        return outputArea;
+    }
+}
+</file>
+
+<file path="statistics-type-plugin/src/main/resources/META-INF/services/contract.BotanicalPlugin">
+plugin.statistics.TypeStatisticsPlugin
+</file>
+
+<file path="statistics-zone-plugin/pom.xml">
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.example</groupId>
+        <artifactId>botanical-garden-microkernel-parent</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>statistics-zone-plugin</artifactId>
+    <packaging>jar</packaging>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.example</groupId>
+            <artifactId>plugin-contracts</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-controls</artifactId>
+        </dependency>
+    </dependencies>
+</project>
+</file>
+
+<file path="statistics-zone-plugin/src/main/java/plugin/statistics/ZoneStatisticsPlugin.java">
+package plugin.statistics;
+
+import contract.BotanicalPlugin;
+import contract.BotanicalPluginContext;
+import contract.PluginCategory;
+import contract.dto.PlantInstanceDto;
+import javafx.geometry.Insets;
+import javafx.scene.Node;
+import javafx.scene.chart.PieChart;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
+import javafx.scene.layout.VBox;
+
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Map;
+import java.util.TreeMap;
+
+public class ZoneStatisticsPlugin implements BotanicalPlugin {
+    private static final DateTimeFormatter TIME_FORMATTER = DateTimeFormatter.ofPattern("HH:mm:ss");
+
+    @Override
+    public String getId() {
+        return "statistics-by-zone";
+    }
+
+    @Override
+    public String getDisplayName() {
+        return "Statistici Zone";
+    }
+
+    @Override
+    public PluginCategory getCategory() {
+        return PluginCategory.STATISTICS;
+    }
+
+    @Override
+    public int getOrder() {
+        return 20;
+    }
+
+    @Override
+    public Node createContent(BotanicalPluginContext context) {
+        TextArea outputArea = buildOutputArea();
+        Label statusLabel = new Label("Statistica initiala este afisata mai jos.");
+        PieChart chart = buildChart();
+        Button refreshButton = new Button("Calculeaza statistica");
+        refreshButton.setOnAction(event -> refreshStatistics(context, outputArea, chart, statusLabel));
+        refreshStatistics(context, outputArea, chart, statusLabel);
+
+        VBox root = new VBox(
+                10,
+                new Label("Numarul de exemplare grupate dupa zona."),
+                refreshButton,
+                statusLabel,
+                outputArea,
+                chart
+        );
+        root.setPadding(new Insets(12));
+        return root;
+    }
+
+    private void refreshStatistics(BotanicalPluginContext context,
+                                   TextArea outputArea,
+                                   PieChart chart,
+                                   Label statusLabel) {
+        Map<String, Integer> counts = buildCounts(context);
+        outputArea.setText(buildStatistics(context, counts));
+        populateChart(chart, counts);
+        statusLabel.setText("Statistica actualizata la " + LocalTime.now().format(TIME_FORMATTER) + ".");
+    }
+
+    private Map<String, Integer> buildCounts(BotanicalPluginContext context) {
+        Map<String, Integer> counts = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
+
+        for (PlantInstanceDto instance : context.getPlantInstances()) {
+            String zone = instance.zoneName().isBlank() ? "Necunoscuta" : instance.zoneName();
+            counts.merge(zone, 1, Integer::sum);
+        }
+
+        return counts;
+    }
+
+    private String buildStatistics(BotanicalPluginContext context, Map<String, Integer> counts) {
+        StringBuilder builder = new StringBuilder("Exemplare pe zona:\n");
+        counts.forEach((zone, count) -> builder.append(zone).append(": ").append(count).append('\n'));
+        builder.append("Total exemplare: ").append(context.getPlantInstances().size());
+        return builder.toString();
+    }
+
+    private void populateChart(PieChart chart, Map<String, Integer> counts) {
+        chart.getData().clear();
+        counts.forEach((zone, count) -> chart.getData().add(new PieChart.Data(zone, count)));
+    }
+
+    private PieChart buildChart() {
+        PieChart chart = new PieChart();
+        chart.setTitle("Distributie exemplare pe zone");
+        chart.setLabelsVisible(true);
+        chart.setLegendVisible(true);
+        chart.setClockwise(true);
+        chart.setPrefHeight(260);
+        return chart;
+    }
+
+    private TextArea buildOutputArea() {
+        TextArea outputArea = new TextArea();
+        outputArea.setEditable(false);
+        outputArea.setWrapText(true);
+        outputArea.setPrefRowCount(12);
+        return outputArea;
+    }
+}
+</file>
+
+<file path="statistics-zone-plugin/src/main/resources/META-INF/services/contract.BotanicalPlugin">
+plugin.statistics.ZoneStatisticsPlugin
+</file>
+
+<file path="sync-plugins.ps1">
+$pluginTargets = @(
+    "export-csv-plugin\target\export-csv-plugin-1.0-SNAPSHOT.jar",
+    "export-json-plugin\target\export-json-plugin-1.0-SNAPSHOT.jar",
+    "statistics-type-plugin\target\statistics-type-plugin-1.0-SNAPSHOT.jar",
+    "statistics-zone-plugin\target\statistics-zone-plugin-1.0-SNAPSHOT.jar",
+    "statistics-carnivorous-plugin\target\statistics-carnivorous-plugin-1.0-SNAPSHOT.jar"
+)
+
+New-Item -ItemType Directory -Force -Path "plugins" | Out-Null
+
+foreach ($pluginTarget in $pluginTargets) {
+    Copy-Item -Force $pluginTarget "plugins"
+}
+
+Write-Host "Plugin jars synchronized to:"
+Write-Host " - plugins"
+Get-ChildItem "plugins" | Select-Object Name, Length
+</file>
+
+<file path=".gitignore">
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### IntelliJ IDEA ###
+.idea/modules.xml
+.idea/jarRepositories.xml
+.idea/compiler.xml
+.idea/libraries/
+*.iws
+*.iml
+*.ipr
+
+### Eclipse ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+### Mac OS ###
+.DS_Store
+</file>
+
+<file path="pom.xml">
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>org.example</groupId>
+    <artifactId>botanical-garden-microkernel-parent</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <name>Botanical Garden Management System - Tema 3</name>
+    <packaging>pom</packaging>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.release>17</maven.compiler.release>
+        <javafx.version>21.0.2</javafx.version>
+    </properties>
+
+    <modules>
+        <module>plugin-contracts</module>
+        <module>kernel-app</module>
+        <module>export-csv-plugin</module>
+        <module>export-json-plugin</module>
+        <module>statistics-type-plugin</module>
+        <module>statistics-zone-plugin</module>
+        <module>statistics-carnivorous-plugin</module>
+    </modules>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.openjfx</groupId>
+                <artifactId>javafx-controls</artifactId>
+                <version>${javafx.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.openjfx</groupId>
+                <artifactId>javafx-fxml</artifactId>
+                <version>${javafx.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.openjfx</groupId>
+                <artifactId>javafx-graphics</artifactId>
+                <version>${javafx.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>3.11.0</version>
+                    <configuration>
+                        <release>${maven.compiler.release}</release>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+</project>
+</file>
+
+<file path="README.md">
+# Botanical Garden Management System - Tema 3
+
+## Arhitectura
+Aplicatia este organizata ca un microkernel peste baza MVP din tema anterioara.
+
+Proiectele principale sunt:
+- `plugin-contracts`
+- `kernel-app`
+- `export-csv-plugin`
+- `export-json-plugin`
+- `statistics-type-plugin`
+- `statistics-zone-plugin`
+- `statistics-carnivorous-plugin`
+
+## Functionalitati
+- administrare plante
+- administrare exemplare
+- export CSV prin plugin separat
+- export JSON prin plugin separat
+- statistici pe tipuri de plante
+- statistici pe zone
+- statistici pentru plante carnivore
+
+## Rulare
+Din radacina proiectului:
+
+```powershell
+.\run.ps1
+```
+
+Scriptul:
+- face `mvn package`
+- copiaza plugin-urile `.jar` in folderul `plugins`
+- porneste aplicatia JavaFX din `kernel-app`
+
+## Rulare manuala
+```powershell
+mvn package
+powershell -ExecutionPolicy Bypass -File .\sync-plugins.ps1
+mvn -f .\kernel-app\pom.xml javafx:run
+```
+
+Punctul de intrare al aplicatiei este in:
+- `kernel-app/src/main/java/launcher/Main.java`
+
+## Rulare din IntelliJ
+Pentru a rula direct din IntelliJ:
+- creeaza sau editeaza o configuratie de tip `Application`
+- `Main class`: `launcher.Main`
+- `Use classpath of module`: `kernel-app`
+- `Working directory`: radacina proiectului `T3 Gradina Botanica`, nu `kernel-app`
+- la `Before launch` foloseste `Build Project`
+
+In aceasta configuratie, aplicatia poate incarca plugin-urile fie din `plugins/*.jar`, fie direct din output-urile modulelor de plugin generate de IntelliJ.
+
+## Foldere generate la rulare
+- `plugins`
+- `exports`
+- `botanical_garden.db`
+</file>
+
+<file path="schema.sql">
+PRAGMA foreign_keys = ON;
+
+CREATE TABLE plant_type (
+    type_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    type_name VARCHAR(100) NOT NULL UNIQUE
+);
+
+CREATE TABLE zone (
+    zone_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    zone_name VARCHAR(100) NOT NULL UNIQUE,
+    description TEXT
+);
+
+CREATE TABLE plant (
+    plant_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name VARCHAR(150) NOT NULL,
+    species VARCHAR(150) NOT NULL,
+    type_id INTEGER NOT NULL,
+    is_carnivorous BOOLEAN NOT NULL,
+    description TEXT,
+    UNIQUE(name, species),
+    FOREIGN KEY (type_id) REFERENCES plant_type(type_id)
+);
+
+CREATE TABLE plant_image (
+    image_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    plant_id INTEGER NOT NULL,
+    image_path VARCHAR(500) NOT NULL,
+    FOREIGN KEY (plant_id) REFERENCES plant(plant_id) ON DELETE CASCADE
+);
+
+CREATE TABLE plant_instance (
+    instance_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    plant_id INTEGER NOT NULL,
+    zone_id INTEGER NOT NULL,
+    age INTEGER NOT NULL,
+    height_cm FLOAT NOT NULL,
+    health_status VARCHAR(100) NOT NULL,
+    image_path VARCHAR(500),
+    FOREIGN KEY (plant_id) REFERENCES plant(plant_id) ON DELETE CASCADE,
+    FOREIGN KEY (zone_id) REFERENCES zone(zone_id)
+);
 </file>
 
 </files>
